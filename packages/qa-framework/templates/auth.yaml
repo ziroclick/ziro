@@ -1,0 +1,87 @@
+# Authentication Template
+# Tests for login, logout, and session management
+
+suite: Authentication
+description: "Authentication flows - login, logout, session"
+
+config:
+  auth: false  # Start without auth for login tests
+  video: true
+
+tests:
+  # ========================================
+  # LOGIN
+  # ========================================
+  - id: login_page_loads
+    name: "Login page loads correctly"
+    steps:
+      - goto: /login
+      - wait: 'form'
+    expect:
+      - visible: '[placeholder*="email" i], [type="email"]'
+      - visible: '[placeholder*="password" i], [type="password"]'
+      - visible: 'button:has-text("Sign in"), button:has-text("Login")'
+
+  - id: login_invalid_credentials
+    name: "Login with invalid credentials shows error"
+    steps:
+      - goto: /login
+      - fill:
+          selector: '[type="email"], [name="email"]'
+          value: "invalid@test.com"
+      - fill:
+          selector: '[type="password"], [name="password"]'
+          value: "wrongpassword"
+      - click: 'button:has-text("Sign in"), button:has-text("Login")'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"], .error, .toast'
+
+  - id: login_valid_credentials
+    name: "Login with valid credentials redirects to dashboard"
+    steps:
+      - goto: /login
+      - fill:
+          selector: '[type="email"], [name="email"]'
+          value: "{{env.TEST_EMAIL}}"
+      - fill:
+          selector: '[type="password"], [name="password"]'
+          value: "{{env.TEST_PASSWORD}}"
+      - click: 'button:has-text("Sign in"), button:has-text("Login")'
+      - wait: 3000
+    expect:
+      - url_contains: /
+
+  - id: login_empty_fields_validation
+    name: "Login validates empty fields"
+    steps:
+      - goto: /login
+      - click: 'button:has-text("Sign in"), button:has-text("Login")'
+      - wait: 500
+    expect:
+      - visible: '[aria-invalid="true"], .error, :invalid'
+
+  # ========================================
+  # SESSION
+  # ========================================
+  - id: session_persists
+    name: "Session persists on page refresh"
+    description: "This test requires auth: true to use saved session"
+    steps:
+      - goto: /
+      - wait: 1000
+    expect:
+      - hidden: 'a:has-text("Login")'
+
+  # ========================================
+  # LOGOUT
+  # ========================================
+  - id: logout_works
+    name: "Logout redirects to login page"
+    steps:
+      - goto: /
+      - click: '[aria-label="User menu"], [data-testid="user-menu"]'
+      - click: 'button:has-text("Logout"), a:has-text("Sign out")'
+      - wait: 2000
+    expect:
+      - url_contains: /login

@@ -1,0 +1,41 @@
+{
+    "es": {
+        "common": {
+            "save": "Guardar",
+            "cancel": "Cancelar",
+            "delete": "Eliminar",
+            "edit": "Editar",
+            "create": "Crear",
+            "search": "Buscar",
+            "filters": "Filtros",
+            "actions": "Acciones",
+            "loading": "Cargando...",
+            "error": "Error",
+            "success": "Éxito"
+        },
+        "nav": {
+            "dashboard": "Panel",
+            "posts": "Artículos",
+            "pages": "Páginas",
+            "events": "Eventos",
+            "catalog": "Catálogo",
+            "media": "Medios",
+            "settings": "Configuración",
+            "tools": "Herramientas"
+        },
+        "posts": {
+            "title": "Artículos",
+            "new": "Nuevo Artículo",
+            "edit": "Editar Artículo",
+            "publish": "Publicar",
+            "draft": "Borrador",
+            "scheduled": "Programado"
+        },
+        "settings": {
+            "general": "General",
+            "languages": "Idiomas",
+            "integrations": "Integraciones",
+            "seo": "SEO"
+        }
+    }
+}

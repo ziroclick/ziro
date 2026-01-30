@@ -1,0 +1,101 @@
+# ZIRO Navigation Tests
+# Navigation and sidebar tests
+
+suite: ZIRO Navigation
+description: "Navigation and sidebar tests"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+tests:
+  - id: nav_sidebar_visible
+    name: "Sidebar navigation is visible"
+    steps:
+      - goto: /
+      - wait: 1000
+    expect:
+      - visible: 'aside.glass-panel'
+
+  - id: nav_has_dashboard
+    name: "Dashboard link exists"
+    steps:
+      - goto: /
+      - wait: 1000
+    expect:
+      - visible: 'aside a[href="/"]'
+
+  - id: nav_has_posts
+    name: "Posts link exists"
+    steps:
+      - goto: /
+      - wait: 1000
+    expect:
+      - visible: 'aside a[href="/posts"]'
+
+  - id: nav_has_pages
+    name: "Pages link exists"
+    steps:
+      - goto: /
+      - wait: 1000
+    expect:
+      - visible: 'aside a[href="/pages"]'
+
+  - id: nav_has_media
+    name: "Media link exists"
+    steps:
+      - goto: /
+      - wait: 1000
+    expect:
+      - visible: 'aside a[href="/media"]'
+
+  - id: nav_has_settings
+    name: "Settings link exists"
+    steps:
+      - goto: /
+      - wait: 1000
+    expect:
+      - visible: 'aside a[href="/settings"]'
+
+  - id: nav_posts_works
+    name: "Posts navigation works"
+    steps:
+      - goto: /
+      - wait: 1000
+      - click: 'aside a[href="/posts"]'
+      - wait: 1000
+    expect:
+      - url_contains: /posts
+
+  - id: nav_pages_works
+    name: "Pages navigation works"
+    steps:
+      - goto: /
+      - wait: 1000
+      - click: 'aside a[href="/pages"]'
+      - wait: 1000
+    expect:
+      - url_contains: /pages
+
+  - id: nav_media_works
+    name: "Media navigation works"
+    steps:
+      - goto: /
+      - wait: 1000
+      - click: 'aside a[href="/media"]'
+      - wait: 1000
+    expect:
+      - url_contains: /media
+
+  - id: nav_settings_works
+    name: "Settings navigation works"
+    steps:
+      - goto: /
+      - wait: 1000
+      - click: 'aside a[href="/settings"]'
+      - wait: 1000
+    expect:
+      - url_contains: /settings

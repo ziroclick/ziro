@@ -1,0 +1,1173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  🍎 Liquid Glass Design System (macOS 26 Spec)
+  Top Tier Aesthetics 
+*/
+
+:root {
+  /* Ziro Defaults */
+  --color-text: #1a1a1a;
+  --color-background: #ffffff;
+  --color-primary: #3b82f6;
+  --color-secondary: #a855f7;
+  --color-accent: #f59e0b;
+  --color-border: #e2e8f0;
+  --color-error: #ef4444;
+  --color-success: #22c55e;
+
+  /* Adecra Custom Palette */
+  --primary-cyan: #459DDC;
+  --primary-cyan-hover: #007eb0;
+  --primary-cyan-light: #e6f7ff;
+  --gray-dark: #374151;
+  --gray-medium: #6b7280;
+  --gray-light: #f3f4f6;
+  /* System Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ===== Extended Color Palette ===== */
+
+  /* Primary - Blue */
+  --liquid-primary: #0071e3;
+  --liquid-primary-hover: #0077ED;
+  --liquid-primary-light: rgba(0, 113, 227, 0.1);
+  --liquid-primary-glow: rgba(0, 113, 227, 0.3);
+
+  /* Secondary - Purple */
+  --liquid-secondary: #8b5cf6;
+  --liquid-secondary-hover: #7c3aed;
+  --liquid-secondary-light: rgba(139, 92, 246, 0.1);
+  --liquid-secondary-glow: rgba(139, 92, 246, 0.3);
+
+  /* Accent - Cyan */
+  --liquid-accent: #06b6d4;
+  --liquid-accent-hover: #0891b2;
+  --liquid-accent-light: rgba(6, 182, 212, 0.1);
+
+  /* Semantic Colors */
+  --liquid-success: #10b981;
+  --liquid-success-light: rgba(16, 185, 129, 0.1);
+  --liquid-warning: #f59e0b;
+  --liquid-warning-light: rgba(245, 158, 11, 0.1);
+  --liquid-danger: #ef4444;
+  --liquid-danger-light: rgba(239, 68, 68, 0.1);
+
+  /* Crystal & Void Colors - Light Mode */
+  --liquid-bg: #fafafa;
+  --liquid-bg-alt: #f5f5f7;
+  --liquid-surface: #ffffff;
+  --liquid-surface-hover: #f9fafb;
+  --liquid-border: #e5e7eb;
+  --liquid-border-hover: #d1d5db;
+  --liquid-text: #111827;
+  --liquid-text-secondary: #6b7280;
+  --liquid-text-muted: #9ca3af;
+
+  --liquid-glass-border: rgba(0, 0, 0, 0.05);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 40px var(--liquid-primary-glow);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Spacing Scale */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+}
+
+.dark {
+  /* Crystal & Void Colors - Dark Mode */
+  --liquid-bg: #0a0a0a;
+  --liquid-bg-alt: #111111;
+  --liquid-surface: #1a1a1a;
+  --liquid-surface-hover: #222222;
+  --liquid-border: rgba(255, 255, 255, 0.08);
+  --liquid-border-hover: rgba(255, 255, 255, 0.15);
+  --liquid-text: #f9fafb;
+  --liquid-text-secondary: #a1a1aa;
+  --liquid-text-muted: #71717a;
+
+  --liquid-glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Dark mode primary adjustments */
+  --liquid-primary: #3b82f6;
+  --liquid-primary-hover: #60a5fa;
+  --liquid-primary-glow: rgba(59, 130, 246, 0.4);
+
+  /* Dark shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--liquid-text);
+    background-color: var(--liquid-bg);
+    line-height: 1.5;
+    /* Optional: Hide scrollbar for cleaner look if requested, but keeping default for now */
+    @apply selection:bg-blue-500/30 selection:text-current;
+  }
+}
+
+@layer components {
+
+  /* 
+    ✨ Global Liquid Background 
+    A subtle, moving mesh gradient that sits behind everything.
+    Add this as a fixed div in +layout.svelte with z-[-1].
+    ✨ Global Liquid Background (Optimized - 'Crystal & Void')
+    Removed real-time blur(80px) for performance. 
+    Uses pre-blurred mesh gradient.
+  */
+  .liquid-background {
+    @apply fixed inset-0 z-[-1] overflow-hidden pointer-events-none;
+    /* Static Mesh Gradient - High Performance */
+    background:
+      radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08), transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.8), transparent 50%);
+    background-color: var(--liquid-bg);
+  }
+
+  /* 🕺 Easter Egg: Party Mode (Optimized) */
+  body.party-mode .liquid-background {
+    filter: hue-rotate(90deg);
+    transition: filter 1s ease;
+  }
+
+  /* 
+    🌑 VOID PANEL (The New Standard)
+    Clean, solid, high-performance. 
+    Used for 90% of content cards.
+  */
+  .glass-panel {
+    @apply relative overflow-hidden transition-all duration-300;
+    /* NO backdrop-filter by default for performance */
+    background-color: var(--liquid-surface);
+    /* Solid/High-opacity */
+    border: 1px solid var(--liquid-border);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  }
+
+  .dark .glass-panel {
+    background-color: rgba(30, 30, 32, 0.8);
+    /* Slight transparency in dark mode only */
+    backdrop-filter: blur(20px);
+    /* Only apply blur in dark mode where it looks best */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* 
+    💎 CRYSTAL PANEL (Accent Only)
+    True Glass - Use sparingly (Headers, Floating elements)
+  */
+  .crystal-panel {
+    @apply relative overflow-hidden;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  /* Hover state for interactive panels */
+  .glass-panel-interactive {
+    @apply glass-panel cursor-pointer;
+  }
+
+  .glass-panel-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.06);
+    border-color: var(--liquid-primary-glow);
+  }
+
+  /* 
+    💧 LIQUID BUTTON 
+    Vibrant, glowing, pill-shaped.
+  */
+  .btn-liquid {
+    @apply relative inline-flex items-center justify-center px-8 py-3 rounded-full font-semibold transition-all duration-300;
+    background: linear-gradient(135deg, var(--liquid-primary), #3b82f6);
+    color: white;
+    border: none;
+    box-shadow: 0 2px 10px var(--liquid-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-liquid:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 8px 25px var(--liquid-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .btn-liquid:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-liquid-ghost {
+    @apply relative inline-flex items-center justify-center px-8 py-3 rounded-full font-medium transition-all duration-300;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--liquid-text);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-liquid-ghost:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* 
+    📝 GLASS INPUT 
+    Minimalist, no hard borders until focus.
+  */
+  .glass-input {
+    @apply w-full px-5 py-3.5 rounded-2xl transition-all duration-200 outline-none;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--liquid-text);
+    font-size: 1rem;
+  }
+
+  .glass-input:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  /* iOS 26 Standard Header */
+  .glass-surface {
+    background: rgba(255, 255, 255, 0.60);
+    /* High transparency */
+    backdrop-filter: blur(25px) saturate(200%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    /* Glass edge */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  }
+
+  .dark .glass-surface {
+    background: rgba(20, 20, 22, 0.60);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-input:focus {
+    background: var(--liquid-bg);
+    border-color: var(--liquid-primary);
+    box-shadow: 0 0 0 4px var(--liquid-primary-glow);
+  }
+
+  /* Typography Utilities */
+  .text-liquid-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.container-page {
+  @apply max-w-5xl mx-auto px-6 py-8;
+}
+
+.container-wide {
+  @apply max-w-[1440px] mx-auto px-6 py-8;
+}
+
+.prose-custom {
+  @apply prose prose-lg dark:prose-invert max-w-none;
+  /* Override prose colors to use our vars */
+}
+
+/* 
+  ============================================
+  🎨 VERSATILE BASE THEME - Content Cards
+  ============================================
+*/
+
+/* Universal Content Card */
+.card-content {
+  @apply relative flex flex-col h-full overflow-hidden rounded-2xl transition-all duration-300;
+  background: var(--liquid-surface);
+  border: 1px solid var(--liquid-border);
+}
+
+.card-content:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+}
+
+.dark .card-content:hover {
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+}
+
+.card-content-image {
+  @apply relative aspect-[16/10] overflow-hidden;
+}
+
+.card-content-image img {
+  @apply w-full h-full object-cover transition-transform duration-500;
+}
+
+.card-content:hover .card-content-image img {
+  transform: scale(1.05);
+}
+
+.card-content-body {
+  @apply flex flex-col flex-1 p-6;
+}
+
+.card-content-title {
+  @apply text-xl font-bold mb-2 transition-colors;
+  color: var(--liquid-text);
+}
+
+.card-content:hover .card-content-title {
+  color: var(--liquid-primary);
+}
+
+.card-content-excerpt {
+  @apply text-sm leading-relaxed flex-1 mb-4;
+  color: var(--liquid-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-content-meta {
+  @apply flex items-center gap-3 text-xs;
+  color: var(--liquid-text-secondary);
+}
+
+/* Product Card */
+.card-product {
+  @apply card-content;
+}
+
+.card-product-price {
+  @apply absolute top-4 right-4 px-3 py-1.5 rounded-full text-sm font-bold;
+  background: var(--liquid-primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--liquid-primary-glow);
+}
+
+.card-product-sale {
+  @apply absolute top-4 left-4 px-2 py-1 rounded-md text-xs font-bold uppercase tracking-wide;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.card-product-specs {
+  @apply flex items-center gap-4 text-sm mt-2;
+  color: var(--liquid-text-secondary);
+}
+
+/* Property Card */
+.card-property {
+  @apply card-content;
+}
+
+.card-property-price {
+  @apply absolute bottom-4 left-4 px-4 py-2 rounded-xl text-lg font-bold;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+.card-property-specs {
+  @apply flex items-center gap-6 py-3 px-4 border-t;
+  border-color: var(--liquid-border);
+}
+
+.card-property-spec {
+  @apply flex items-center gap-2 text-sm;
+  color: var(--liquid-text-secondary);
+}
+
+.card-property-spec strong {
+  color: var(--liquid-text);
+}
+
+/* Event Card */
+.card-event {
+  @apply card-content;
+}
+
+.card-event-date {
+  @apply absolute top-4 left-4 flex flex-col items-center justify-center w-14 h-14 rounded-xl text-center;
+  background: var(--liquid-primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--liquid-primary-glow);
+}
+
+.card-event-date-day {
+  @apply text-xl font-bold leading-none;
+}
+
+.card-event-date-month {
+  @apply text-xs uppercase tracking-wide;
+}
+
+.card-event-location {
+  @apply flex items-center gap-2 text-sm;
+  color: var(--liquid-text-secondary);
+}
+
+/* Service Card */
+.card-service {
+  @apply relative flex flex-col items-center text-center p-8 rounded-2xl transition-all duration-300;
+  background: var(--liquid-surface);
+  border: 1px solid var(--liquid-border);
+}
+
+.card-service:hover {
+  transform: translateY(-4px);
+  border-color: var(--liquid-primary);
+  box-shadow: 0 20px 40px -12px var(--liquid-primary-glow);
+}
+
+.card-service-icon {
+  @apply w-16 h-16 flex items-center justify-center rounded-2xl mb-6;
+  background: linear-gradient(135deg, var(--liquid-primary), #8b5cf6);
+  color: white;
+}
+
+.card-service-title {
+  @apply text-xl font-bold mb-3;
+  color: var(--liquid-text);
+}
+
+.card-service-description {
+  @apply text-sm leading-relaxed mb-6;
+  color: var(--liquid-text-secondary);
+}
+
+/*
+ /* ============================================
+   ZIRO Design System
+   ============================================ */
+
+:root {
+  /* Light Mode - Standard */
+}
+
+.content-grid {
+  @apply grid gap-6;
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 640px) {
+  .content-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .content-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.content-grid-wide {
+  @apply grid gap-6;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+  .content-grid-wide {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .content-grid-wide {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.content-grid-2 {
+  @apply grid gap-8;
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 768px) {
+  .content-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 
+  ============================================
+  🦸 VERSATILE BASE THEME - Heroes
+  ============================================
+*/
+
+.hero-full {
+  @apply relative min-h-screen flex items-center justify-center overflow-hidden;
+}
+
+.hero-full-bg {
+  @apply absolute inset-0 w-full h-full object-cover;
+}
+
+.hero-full-overlay {
+  @apply absolute inset-0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+}
+
+.hero-full-content {
+  @apply relative z-10 text-center text-white px-6 max-w-4xl mx-auto;
+}
+
+.hero-split {
+  @apply grid gap-12 items-center py-20 px-6;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .hero-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero-minimal {
+  @apply flex flex-col items-center justify-center text-center py-24 px-6;
+  min-height: 50vh;
+}
+
+.hero-title {
+  @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6;
+  color: var(--liquid-text);
+}
+
+.hero-subtitle {
+  @apply text-xl max-w-2xl mx-auto;
+  color: var(--liquid-text-secondary);
+}
+
+/* 
+  ============================================
+  🏷️ VERSATILE BASE THEME - Badges
+  ============================================
+*/
+
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-category {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--liquid-primary);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-category:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.badge-price {
+  @apply font-bold;
+  background: var(--liquid-primary);
+  color: white;
+}
+
+.badge-sale {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.badge-new {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.badge-status {
+  @apply uppercase tracking-wide;
+}
+
+.badge-status-published {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.badge-status-draft {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+/* 
+  ============================================
+  📦 VERSATILE BASE THEME - Sections
+  ============================================
+*/
+
+.section {
+  @apply py-16 sm:py-24;
+}
+
+.section-container {
+  @apply max-w-7xl mx-auto px-6;
+}
+
+.section-header {
+  @apply text-center mb-12;
+}
+
+.section-title {
+  @apply text-3xl sm:text-4xl font-bold mb-4;
+  color: var(--liquid-text);
+}
+
+.section-subtitle {
+  @apply text-lg max-w-2xl mx-auto;
+  color: var(--liquid-text-secondary);
+}
+
+.section-link {
+  @apply inline-flex items-center gap-2 text-sm font-medium transition-colors;
+  color: var(--liquid-primary);
+}
+
+.section-link:hover {
+  color: var(--liquid-text);
+}
+
+/* 
+  ============================================
+  🔧 VERSATILE BASE THEME - Utilities
+  ============================================
+*/
+
+.image-overlay {
+  @apply absolute inset-0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, var(--liquid-primary), #8b5cf6);
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+/* 
+  ============================================
+  🦴 SKELETON LOADERS & SHIMMER
+  ============================================
+*/
+
+.skeleton {
+  @apply relative overflow-hidden rounded-lg;
+  background: var(--liquid-border);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton::after {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-text {
+  @apply skeleton h-4 w-full;
+}
+
+.skeleton-title {
+  @apply skeleton h-6 w-3/4;
+}
+
+.skeleton-avatar {
+  @apply skeleton w-12 h-12 rounded-full;
+}
+
+.skeleton-image {
+  @apply skeleton aspect-video w-full;
+}
+
+.skeleton-card {
+  @apply flex flex-col gap-4 p-6 rounded-2xl;
+  background: var(--liquid-surface);
+  border: 1px solid var(--liquid-border);
+}
+
+/* 
+  ============================================
+  🔘 BUTTON VARIANTS
+  ============================================
+*/
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full font-medium transition-all;
+  transition: var(--transition-base);
+}
+
+.btn:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.btn-primary {
+  background: var(--liquid-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--liquid-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--liquid-secondary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--liquid-secondary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px var(--liquid-secondary-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--liquid-primary);
+  border: 2px solid var(--liquid-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--liquid-primary-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--liquid-text);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--liquid-surface-hover);
+}
+
+.btn-danger {
+  background: var(--liquid-danger);
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-icon {
+  @apply p-2.5 rounded-full;
+  aspect-ratio: 1;
+}
+
+.btn-sm {
+  @apply px-4 py-1.5 text-sm;
+}
+
+.btn-lg {
+  @apply px-8 py-3.5 text-lg;
+}
+
+/* 
+  ============================================
+  📝 ENHANCED FORM ELEMENTS
+  ============================================
+*/
+
+.input {
+  @apply w-full px-4 py-3 rounded-xl transition-all outline-none;
+  background: var(--liquid-surface);
+  border: 1px solid var(--liquid-border);
+  color: var(--liquid-text);
+  transition: var(--transition-base);
+}
+
+.input:hover {
+  border-color: var(--liquid-border-hover);
+}
+
+.input:focus {
+  border-color: var(--liquid-primary);
+  box-shadow: 0 0 0 3px var(--liquid-primary-light);
+}
+
+.input::placeholder {
+  color: var(--liquid-text-muted);
+}
+
+.input-error {
+  border-color: var(--liquid-danger);
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 3px var(--liquid-danger-light);
+}
+
+.label {
+  @apply block text-sm font-medium mb-2;
+  color: var(--liquid-text);
+}
+
+.form-group {
+  @apply mb-5;
+}
+
+.textarea {
+  @apply input min-h-[120px] resize-y;
+}
+
+.select {
+  @apply input appearance-none cursor-pointer pr-10;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+}
+
+.checkbox {
+  @apply w-5 h-5 rounded cursor-pointer accent-[var(--liquid-primary)];
+}
+
+/* 
+  ============================================
+  🧭 NAVIGATION STYLES
+  ============================================
+*/
+
+.nav-link {
+  @apply px-4 py-2 rounded-full text-sm font-medium transition-all;
+  color: var(--liquid-text-secondary);
+}
+
+.nav-link:hover {
+  color: var(--liquid-text);
+  background: var(--liquid-surface-hover);
+}
+
+.nav-link-active {
+  color: var(--liquid-primary);
+  background: var(--liquid-primary-light);
+}
+
+.breadcrumb {
+  @apply flex items-center gap-2 text-sm;
+  color: var(--liquid-text-muted);
+}
+
+.breadcrumb-separator {
+  @apply opacity-50;
+}
+
+.breadcrumb-link:hover {
+  color: var(--liquid-text);
+}
+
+.breadcrumb-current {
+  color: var(--liquid-text);
+  font-weight: 500;
+}
+
+/* 
+  ============================================
+  🎯 FOCUS & ACCESSIBILITY
+  ============================================
+*/
+
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--liquid-primary-light);
+}
+
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 
+  ============================================
+  📱 SCROLL & OVERFLOW
+  ============================================
+*/
+
+.scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-snap-item {
+  scroll-snap-align: start;
+}
+
+/* 
+  ============================================
+  ✨ ADVANCED ANIMATIONS
+  ============================================
+*/
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-bounce-soft {
+  animation: bounceSoft 1s ease-in-out infinite;
+}
+
+@keyframes bounceSoft {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 
+  ============================================
+  🎨 GRADIENT UTILITIES
+  ============================================
+*/
+
+.gradient-primary {
+  background: linear-gradient(135deg, var(--liquid-primary), var(--liquid-secondary));
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, var(--liquid-accent), var(--liquid-primary));
+}
+
+.gradient-mesh {
+  background:
+    radial-gradient(circle at 20% 30%, var(--liquid-primary-light), transparent 50%),
+    radial-gradient(circle at 80% 70%, var(--liquid-secondary-light), transparent 50%);
+}
+
+.text-gradient-primary {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, var(--liquid-primary), var(--liquid-secondary));
+}
+
+.text-gradient-accent {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, var(--liquid-accent), var(--liquid-primary));
+}
+
+/* 
+  ============================================
+  📐 ASPECT RATIOS
+  ============================================
+*/
+
+.aspect-card {
+  aspect-ratio: 16 / 10;
+}
+
+.aspect-hero {
+  aspect-ratio: 21 / 9;
+}
+
+.aspect-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.aspect-square {
+  aspect-ratio: 1;
+}
+
+/* 
+  ============================================
+  🌈 COLOR SCHEME VARIANTS
+  ============================================
+*/
+
+.theme-purple {
+  --liquid-primary: #8b5cf6;
+  --liquid-primary-hover: #7c3aed;
+  --liquid-primary-light: rgba(139, 92, 246, 0.1);
+  --liquid-primary-glow: rgba(139, 92, 246, 0.3);
+}
+
+.theme-green {
+  --liquid-primary: #10b981;
+  --liquid-primary-hover: #059669;
+  --liquid-primary-light: rgba(16, 185, 129, 0.1);
+  --liquid-primary-glow: rgba(16, 185, 129, 0.3);
+}
+
+.theme-orange {
+  --liquid-primary: #f97316;
+  --liquid-primary-hover: #ea580c;
+  --liquid-primary-light: rgba(249, 115, 22, 0.1);
+  --liquid-primary-glow: rgba(249, 115, 22, 0.3);
+}
+
+.theme-pink {
+  --liquid-primary: #ec4899;
+  --liquid-primary-hover: #db2777;
+  --liquid-primary-light: rgba(236, 72, 153, 0.1);
+  --liquid-primary-glow: rgba(236, 72, 153, 0.3);
+}
+
+.theme-teal {
+  --liquid-primary: #14b8a6;
+  --liquid-primary-hover: #0d9488;
+  --liquid-primary-light: rgba(20, 184, 166, 0.1);
+  --liquid-primary-glow: rgba(20, 184, 166, 0.3);
+}

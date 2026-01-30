@@ -1,0 +1,61 @@
+{
+  "name": "ziro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZIRO CMS - 100% Cloudflare Free Tier CMS",
+  "keywords": [
+    "cms",
+    "cloudflare",
+    "workers",
+    "d1",
+    "r2",
+    "wordpress-migration"
+  ],
+  "license": "MIT",
+  "author": "ZIRO Team",
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "preview": "turbo run preview",
+    "test": "turbo run test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "qa:run": "node packages/qa-framework/dist/cli/index.js run",
+    "qa:list": "node packages/qa-framework/dist/cli/index.js list",
+    "qa:report": "node packages/qa-framework/dist/cli/index.js report",
+    "qa:init": "node packages/qa-framework/dist/cli/index.js init",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:generate": "pnpm --filter @ziro/database generate",
+    "db:migrate": "pnpm --filter @ziro/database migrate",
+    "deploy": "turbo run deploy",
+    "deploy:api": "pnpm --filter @ziro/api deploy",
+    "deploy:admin": "pnpm --filter @ziro/admin deploy",
+    "project:status": "node scripts/project-status.mjs",
+    "generate-specs": "npx tsx scripts/generate-specs.ts",
+    "sentinel": "npx tsx scripts/sentinel/index.ts",
+    "sentinel:ux": "npx tsx scripts/sentinel/ux-critic.ts --report reports/sentinel/screenshots reports/sentinel/UX_CRITIQUE.md",
+    "sentinel:db": "npx tsx scripts/sentinel/db-validator.ts --all specs/admin",
+    "sentinel:verify": "npx tsx scripts/sentinel/generate-tests.ts",
+    "ai-worker": "npx tsx scripts/ai-manager.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@cloudflare/workers-types": "^4.20240117.0",
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.11.0",
+    "prettier": "^3.2.4",
+    "tsx": "^4.7.1",
+    "turbo": "^1.11.3",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.1",
+    "wrangler": "^3.25.0"
+  },
+  "packageManager": "pnpm@8.14.1",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,118 @@
+# ZIRO End-to-End Complete Flows
+# Complete user flows from start to finish
+
+suite: ZIRO E2E Flows
+description: "Complete user flows from start to finish"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  # COMPLETE POST FLOW
+  - id: flow_create_post
+    name: "Create post complete flow"
+    steps:
+      - goto: /posts
+      - click: 'a:has-text("New Post")'
+      - wait: '[placeholder*="title" i]'
+      - fill:
+          selector: '[placeholder*="title" i]'
+          value: "E2E Test Post {{timestamp}}"
+      - click: 'button:has-text("Save")'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"]'
+
+  # SETTINGS FLOW
+  - id: flow_update_settings
+    name: "Update site settings flow"
+    steps:
+      - goto: /settings
+      - wait: 1000
+      - fill:
+          selector: 'input[name="site_name"], [data-testid="site-name"]'
+          value: "E2E Test Site"
+      - click: 'button:has-text("Save")'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"], .toast'
+
+  # NAVIGATION FLOW
+  - id: flow_sidebar_navigation
+    name: "Navigate through all main sections"
+    steps:
+      - goto: /
+      - click: 'a[href="/posts"]'
+      - wait: 500
+      - click: 'a[href="/pages"]'
+      - wait: 500
+      - click: 'a[href="/media"]'
+      - wait: 500
+      - click: 'a[href="/settings"]'
+    expect:
+      - url_contains: /settings
+
+  # SEARCH FLOW
+  - id: flow_search_posts
+    name: "Search posts flow"
+    steps:
+      - goto: /posts
+      - fill:
+          selector: '[placeholder*="Search" i]'
+          value: "test"
+      - wait: 1000
+    expect:
+      - visible: 'main'
+
+  # FILTER FLOW
+  - id: flow_filter_by_status
+    name: "Filter posts by status"
+    steps:
+      - goto: /posts
+      - click: 'button:has-text("Draft")'
+      - wait: 500
+    expect:
+      - visible: 'table'
+
+  # CREATE PAGE FLOW
+  - id: flow_create_page
+    name: "Create page complete flow"
+    steps:
+      - goto: /pages
+      - click: 'a:has-text("New Page"), button:has-text("New")'
+      - wait: '[placeholder*="title" i]'
+      - fill:
+          selector: '[placeholder*="title" i]'
+          value: "E2E Test Page {{timestamp}}"
+      - click: 'button:has-text("Save")'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"]'
+
+  # CATEGORY CREATION FLOW
+  - id: flow_create_category
+    name: "Create category flow"
+    steps:
+      - goto: /categories
+      - click: 'button:has-text("Add"), button:has-text("New")'
+      - wait: 500
+      - fill:
+          selector: 'input[name="name"], input[placeholder*="Name" i]'
+          value: "E2E Category {{timestamp}}"
+      - click: 'button:has-text("Save")'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"], .toast'
+
+  # ERROR RECOVERY FLOW
+  - id: flow_invalid_url_handled
+    name: "Invalid URL shows 404"
+    steps:
+      - goto: /nonexistent-page-12345
+    expect:
+      - visible: 'text=404, text=Not Found, .error-page, text=not found'

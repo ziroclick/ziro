@@ -1,0 +1,134 @@
+{
+    "nav": {
+        "home": "Inicio",
+        "blog": "Insights",
+        "features": "Plataforma",
+        "pricing": "Precios",
+        "about": "Empresa",
+        "contact": "Contacto"
+    },
+    "hero": {
+        "badge": "ORQUESTACIÓN DE CONTENIDO EMPRESARIAL",
+        "title_line1": "CONTENIDO UNIFICADO.",
+        "title_line2": "ALCANCE GLOBAL.",
+        "subtitle": "Un centro centralizado para la distribución de contenido. Orqueste su blog, redes sociales y presencia digital desde un único dashboard de nivel empresarial con adaptación inteligente.",
+        "cta_primary": "INICIAR PRUEBA",
+        "cta_secondary": "VER DEMOSTRACIÓN",
+        "stats": {
+            "users": "2,400+ Empresas",
+            "rating": "4.9/5 Satisfacción",
+            "uptime": "99.99% SLA"
+        }
+    },
+    "pain_points": {
+        "title": "DESAFÍOS OPERATIVOS",
+        "items": [
+            "Flujos de trabajo fragmentados",
+            "Suscripciones redundantes",
+            "Sobrecarga de seguridad y mantenimiento",
+            "Métricas de rendimiento subóptimas"
+        ],
+        "solution": "ziro.click = Ecosistema Integrado."
+    },
+    "demo": {
+        "title": "DISTRIBUCIÓN SIN FISURAS",
+        "subtitle": "Autorice una vez, distribuya globalmente. La adaptación automatizada garantiza consistencia en todas partes."
+    },
+    "features": {
+        "title": "CAPACIDADES DE LA PLATAFORMA",
+        "subtitle": "Una suite integral para la gestión de experiencias digitales.",
+        "multi_platform": {
+            "title": "Distribución Omnicanal",
+            "description": "Integración nativa con LinkedIn, Twitter, Medium y canales clave."
+        },
+        "ai_adaptation": {
+            "title": "Adaptación Inteligente",
+            "description": "Reescritura consciente del contexto para un engagement óptimo en cada plataforma."
+        },
+        "events": {
+            "title": "Gestión de Eventos",
+            "description": "Sistema integrado de programación y registro."
+        },
+        "products": {
+            "title": "Integración Comercial",
+            "description": "Catálogo directo al consumidor sin middleware."
+        },
+        "editor": {
+            "title": "Editor de Componentes",
+            "description": "Composición visual intuitiva con estrictas guías de marca."
+        },
+        "speed": {
+            "title": "Rendimiento Edge",
+            "description": "Desplegado en infraestructura global edge para latencia sub-100ms."
+        }
+    },
+    "pricing": {
+        "title": "LICENCIAMIENTO",
+        "subtitle": "Modelos de precios transparentes para equipos de todos los tamaños.",
+        "per_month": "/mes",
+        "start_trial": "INICIAR PRUEBA",
+        "popular": "ELECCIÓN EMPRESARIAL",
+        "plans": {
+            "starter": {
+                "name": "CORE",
+                "price": "$19",
+                "features": [
+                    "1 Workspace",
+                    "5 Canales Conectados",
+                    "100 Posts Mensuales",
+                    "Analytics Estándar"
+                ]
+            },
+            "pro": {
+                "name": "PROFESSIONAL",
+                "price": "$49",
+                "features": [
+                    "3 Workspaces",
+                    "15 Canales Conectados",
+                    "Publicación Ilimitada",
+                    "Analytics Avanzado",
+                    "Asistencia IA"
+                ]
+            },
+            "business": {
+                "name": "BUSINESS",
+                "price": "$69",
+                "features": [
+                    "10 Workspaces",
+                    "50 Canales Conectados",
+                    "Publicación Ilimitada",
+                    "Analytics Premium",
+                    "Asistencia IA",
+                    "Dominio Personalizado"
+                ]
+            },
+            "agency": {
+                "name": "ENTERPRISE",
+                "price": "$108",
+                "features": [
+                    "Workspaces Ilimitados",
+                    "Canales Ilimitados",
+                    "Publicación Ilimitada",
+                    "Marca Blanca",
+                    "Soporte SLA",
+                    "Acceso API"
+                ]
+            }
+        }
+    },
+    "testimonials": {
+        "title": "FEEDBACK EJECUTIVO",
+        "subtitle": "Confiado por líderes de la industria para la transformación digital."
+    },
+    "cta": {
+        "title": "ACELERE EL DESPLIEGUE",
+        "subtitle": "Comience su evaluación de 14 días. Sin compromiso requerido.",
+        "button": "EMPEZAR AHORA"
+    },
+    "footer": {
+        "product": "Plataforma",
+        "company": "Organización",
+        "legal": "Cumplimiento",
+        "copyright": "© 2024 ziro.click. Todos los derechos reservados."
+    }
+}

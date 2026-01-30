@@ -1,0 +1,52 @@
+# ZIRO Authentication Tests
+# Tests login, logout, and session management
+
+suite: ZIRO Authentication
+description: "Authentication flows for ZIRO Admin"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: false
+  video: true
+
+tests:
+  - id: login_page_renders
+    name: "Login page renders correctly"
+    steps:
+      - goto: /login
+      - wait: 'form'
+    expect:
+      - visible: '#email, input[placeholder="you@example.com"]'
+      - visible: '#password, input[type="password"]'
+      - visible: 'button:has-text("Sign in")'
+
+  - id: login_invalid_shows_error
+    name: "Invalid login shows error message"
+    steps:
+      - goto: /login
+      - fill:
+          selector: '#email'
+          value: "wrong@email.com"
+      - fill:
+          selector: '#password'
+          value: "wrongpassword"
+      - click: 'button:has-text("Sign in")'
+      - wait: 3000
+    expect:
+      - visible: '[role="alert"], .error, .toast, .text-red'
+
+  - id: login_valid_redirects
+    name: "Valid login redirects to dashboard"
+    steps:
+      - goto: /login
+      - fill:
+          selector: '#email'
+          value: "admin@ziro.local"
+      - fill:
+          selector: '#password'
+          value: "admin123"
+      - click: 'button:has-text("Sign in")'
+      - wait: 5000
+    expect:
+      - url: /
+

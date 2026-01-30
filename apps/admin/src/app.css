@@ -1,0 +1,565 @@
+@import './lib/styles/mobile.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mobile Responsive Styles Imported Above */
+
+/* ============================================
+   ZIRO Design System
+   ============================================ */
+
+:root {
+  /* Light Mode - Standard */
+  --bg-base: #f0f2f5;
+  --bg-solid: #ffffff;
+  --bg-surface: rgba(255, 255, 255, 0.65);
+  --bg-elevated: rgba(255, 255, 255, 0.85);
+  --bg-overlay: rgba(255, 255, 255, 0.5);
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-highlight: rgba(255, 255, 255, 0.5);
+
+  /* Adecra Custom Palette */
+  --primary-cyan: #009fe3;
+  --primary-cyan-hover: #007eb0;
+  --primary-cyan-light: #e6f7ff;
+  --secondary-pink: #ec4899; /* Making an assumption here or I should check implementation */
+
+
+  /* Colors */
+  --text-primary: #000000;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+
+  --border-default: rgba(0, 0, 0, 0.08);
+  /* Softer borders */
+  --border-hover: rgba(0, 0, 0, 0.15);
+
+  --primary: #0071e3;
+  /* Apple Blue */
+  --primary-hover: #0077ed;
+  --primary-glow: rgba(0, 113, 227, 0.3);
+  --primary-foreground: #ffffff;
+
+  --surface-hover: rgba(0, 0, 0, 0.05);
+
+  /* Soft Depth Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 12px 24px -6px rgba(0, 0, 0, 0.12), 0 6px 16px -8px rgba(0, 0, 0, 0.08);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+  --radius-lg: 14px;
+  /* More rounded */
+  --radius-xl: 20px;
+
+  --font-sans: 'SF Pro Display', 'Inter', system-ui, sans-serif;
+
+  --header-height: 4rem;
+  --sidebar-width: 17rem;
+  /* Slightly wider */
+}
+
+/* Dark Mode */
+/* Dark Mode - Deep Space Liquid */
+.dark {
+  --bg-base: #000000;
+  --bg-surface: rgba(30, 30, 30, 0.6);
+  --bg-elevated: rgba(45, 45, 45, 0.7);
+  --bg-overlay: rgba(20, 20, 20, 0.8);
+
+  --glass-bg: rgba(40, 40, 40, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #86868b;
+  --text-tertiary: #6e6e73;
+
+  --primary: #0a84ff;
+  --primary-hover: #409cff;
+  --primary-glow: rgba(10, 132, 255, 0.3);
+
+  --success: #32d74b;
+  --warning: #ffd60a;
+  --error: #ff453a;
+  --info: #64d2ff;
+
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-base);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
+}
+
+/* Premium Background Mesh */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 119, 198, 0.15), transparent),
+    radial-gradient(ellipse 60% 30% at 80% 50%, rgba(0, 113, 227, 0.08), transparent),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(168, 85, 247, 0.08), transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Glass Components - Liquid Glass Upgrade */
+@layer components {
+
+  /* 
+    ✨ Global Liquid Background (Optimized - 'Crystal & Void')
+    Removed real-time blur(80px) for performance.
+  */
+  /* 
+    ✨ Global Liquid Background (Animated Mesh)
+    Vivid, breathing gradients.
+  */
+  .liquid-background {
+    @apply fixed inset-0 z-[-1] overflow-hidden pointer-events-none;
+    background-color: var(--bg-base);
+  }
+
+  .liquid-background::before,
+  .liquid-background::after {
+    content: '';
+    position: absolute;
+    filter: blur(100px);
+    opacity: 0.6;
+    animation: flow 20s ease-in-out infinite alternate;
+  }
+
+  .liquid-background::before {
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.2), transparent 50%);
+    width: 80%;
+    height: 80%;
+    top: -20%;
+    left: -10%;
+    animation-delay: -5s;
+  }
+
+  .liquid-background::after {
+    background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.15), transparent 50%);
+    width: 70%;
+    height: 70%;
+    bottom: -10%;
+    right: -10%;
+  }
+
+  @keyframes flow {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+      transform: translate(30px, 20px) scale(1.1);
+    }
+
+    100% {
+      transform: translate(-20px, 10px) scale(0.95);
+    }
+  }
+
+  /* 
+    🌑 VOID PANEL (Standard Admin Card)
+  */
+  /* 
+    🌑 LIQUID CARD (Main Component)
+    Heavier blur, inset borders, soft shadow.
+  */
+  .glass {
+    background: var(--bg-surface);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-highlight);
+    box-shadow: var(--shadow-glass);
+    border-radius: var(--radius-lg);
+  }
+
+  .glass-card {
+    @apply glass;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    /* Elegant spring */
+  }
+
+  .dark .glass {
+    background-color: rgba(30, 30, 32, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card {
+    @apply glass;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    box-shadow: 0 20px 40px -6px rgba(0, 0, 0, 0.15);
+    /* Deep hover lift */
+    transform: translateY(-4px) scale(1.005);
+    border-color: var(--primary-glow);
+  }
+
+  /* Sidebar/Panel Glass */
+  .glass-panel {
+    background-color: var(--liquid-surface);
+    border-right: 1px solid var(--liquid-border);
+  }
+
+  .dark .glass-panel {
+    background-color: rgba(30, 30, 32, 0.8);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* 
+    💎 CRYSTAL PANEL (Headers Only) 
+  */
+  .glass-surface {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .glass-surface {
+    background: rgba(28, 28, 30, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Button Variants */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-200;
+    @apply rounded-[10px] px-4 py-2 text-sm;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn;
+    background: linear-gradient(180deg, var(--accent-primary) 0%, #0062cc 100%);
+    color: white;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.1),
+      0 2px 8px rgba(0, 113, 227, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, var(--accent-hover) 0%, #0066d6 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.1),
+      0 4px 16px rgba(0, 113, 227, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.1),
+      inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-secondary {
+    @apply btn glass-surface;
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-elevated);
+  }
+
+  .btn-ghost {
+    @apply btn;
+    background: transparent;
+    color: var(--text-secondary);
+  }
+
+  .btn-ghost:hover {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .btn-danger {
+    @apply btn;
+    background: var(--error);
+    color: white;
+  }
+
+  .btn-icon {
+    @apply btn p-2;
+  }
+}
+
+/* Input Styles */
+@layer components {
+  .input {
+    @apply w-full rounded-[10px] px-3 py-2 text-sm transition-all duration-200;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+  }
+
+  .input:focus {
+    @apply outline-none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+  }
+
+  .input::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  .input-search {
+    @apply input pl-10;
+    @apply rounded-full;
+    background: var(--glass-bg);
+    @apply backdrop-blur-[10px];
+  }
+}
+
+/* Navigation */
+@layer components {
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-[10px] transition-all duration-150;
+    color: var(--text-secondary);
+  }
+
+  .nav-item:hover {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .nav-item.active {
+    background: var(--accent-primary);
+    color: white;
+  }
+}
+
+/* Cards */
+@layer components {
+  .card {
+    @apply rounded-lg p-4;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-glass {
+    @apply glass-card p-4;
+  }
+
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-3;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-primary), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .stat-card:hover::before {
+    opacity: 1;
+  }
+
+  .stat-card .value {
+    @apply text-3xl font-bold tracking-tight;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-card .label {
+    @apply text-sm font-medium;
+    color: var(--text-secondary);
+  }
+
+  .stat-card .icon-wrapper {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.1), rgba(168, 85, 247, 0.1));
+  }
+}
+
+/* Status Badges */
+@layer components {
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge;
+    background: rgba(52, 199, 89, 0.15);
+    color: var(--success);
+  }
+
+  .badge-warning {
+    @apply badge;
+    background: rgba(255, 159, 10, 0.15);
+    color: var(--warning);
+  }
+
+  .badge-error {
+    @apply badge;
+    background: rgba(255, 59, 48, 0.15);
+    color: var(--error);
+  }
+
+  .badge-info {
+    @apply badge;
+    background: rgba(90, 200, 250, 0.15);
+    color: var(--info);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-primary);
+  color: white;
+}
+
+/* Focus Ring */
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  --tw-ring-color: var(--accent-primary);
+}
+
+/* Animations - Apple-like smooth motion */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-in {
+    animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-elevated) 50%, var(--bg-surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,60 @@
+# ZIRO Media Library Tests
+# Complete testing for Media management
+
+suite: ZIRO Media Library
+description: "Tests for Media Library functionality"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  # LIST
+  - id: media_list_loads
+    name: "Media library loads correctly"
+    steps:
+      - goto: /media
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Media")'
+      - url_contains: /media
+
+  - id: media_has_upload
+    name: "Upload button exists"
+    steps:
+      - goto: /media
+    expect:
+      - visible: 'button:has-text("Upload"), input[type="file"], [data-testid="upload-btn"]'
+
+  - id: media_has_filters
+    name: "Media type filters exist"
+    steps:
+      - goto: /media
+    expect:
+      - visible: 'button:has-text("All"), select, [data-testid="type-filter"]'
+
+  - id: media_has_search
+    name: "Search field exists"
+    steps:
+      - goto: /media
+    expect:
+      - visible: '[placeholder*="Search" i], [data-testid="search"]'
+
+  - id: media_grid_view
+    name: "Grid view displays items"
+    steps:
+      - goto: /media
+      - wait: 1500
+    expect:
+      - visible: '.media-grid, .gallery, [data-testid="media-grid"]'
+
+  - id: media_view_toggle
+    name: "View mode toggle exists"
+    steps:
+      - goto: /media
+    expect:
+      - visible: '[data-testid="view-toggle"], button[title*="Grid"], button[title*="List"]'

@@ -1,0 +1,114 @@
+name = "ziro-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database - Development
+[[d1_databases]]
+binding = "DB"
+database_name = "ziro-db-dev"
+database_id = "2464871f-7972-4c35-807a-964892d45afe"
+migrations_dir = "../database/migrations"
+
+# KV Namespace for cache/sessions - Development
+[[kv_namespaces]]
+binding = "KV"
+id = "2b665e0b88fc43e1b3ba9c195b5a8a45"
+
+# R2 Bucket for media (enable R2 in dashboard first)
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "ziro-media"
+
+# Queue for background jobs (enable Queues in dashboard first)
+# [[queues.producers]]
+# binding = "QUEUE"
+# queue = "ziro-jobs"
+
+# Vectorize for search (paid feature)
+# [[vectorize]]
+# binding = "VECTORIZE"
+# index_name = "ziro-search"
+
+# Workers AI (enable AI in dashboard first)
+# [ai]
+# binding = "AI"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "development"
+APP_URL = "http://localhost:5173"
+
+# ⚠️ SECURITY: Secrets removed from this file!
+# Set these via Cloudflare secrets (never commit to git):
+#   npx wrangler secret put JWT_SECRET
+#   npx wrangler secret put MELI_CLIENT_ID
+#   npx wrangler secret put MELI_CLIENT_SECRET
+#   npx wrangler secret put ENCRYPTION_KEY
+
+# For local development only, create a .dev.vars file (gitignored):
+# JWT_SECRET=your-dev-secret-here
+# MELI_CLIENT_ID=your-meli-client-id
+# MELI_CLIENT_SECRET=your-meli-client-secret
+# MELI_REDIRECT_URI=http://localhost:8080/api/marketplace/mercadolibre/callback
+# ENCRYPTION_KEY=your-32-character-encryption-key
+
+# Development settings
+[dev]
+port = 8787
+local_protocol = "http"
+
+# Test environment (isolated DB)
+[env.test]
+[[env.test.d1_databases]]
+binding = "DB"
+database_name = "ziro-db-test"
+database_id = "test-db-id"
+migrations_dir = "../database/migrations"
+
+# KV Namespace - Test
+[[env.test.kv_namespaces]]
+binding = "KV"
+id = "test-kv-id"
+
+[env.test.vars]
+ENVIRONMENT = "test"
+APP_URL = "http://localhost:8788"
+
+# Production environment
+[env.production]
+routes = [
+  { pattern = "api.ziro.click/*", zone_name = "ziro.click" }
+]
+
+# Cron triggers
+[env.production.triggers]
+crons = [
+  # "*/30 * * * *",  # Translation queue processing (disabled to save usage)
+  "0 */6 * * *",   # Session cleanup (every 6 hours)
+  "0 3 * * *"      # Daily backup at 3 AM UTC
+]
+
+# D1 Database - Production
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ziro-db-prod"
+database_id = "66061f59-f2b1-495c-9198-9916ea316664"
+migrations_dir = "../database/migrations"
+
+# KV Namespace - Production
+[[env.production.kv_namespaces]]
+binding = "KV"
+id = "b2f2eb1ed0c44677934a103268bf9904"
+
+# R2 Bucket - Production
+[[env.production.r2_buckets]]
+binding = "R2"
+bucket_name = "ziro-media"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+APP_URL = "https://ziro.click"
+MELI_REDIRECT_URI = "https://api.ziro.click/api/marketplace/mercadolibre/callback"
+# ⚠️ SECURITY: JWT_SECRET removed from file
+# Set via: npx wrangler secret put JWT_SECRET --env production

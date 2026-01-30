@@ -1,0 +1,193 @@
+/**
+ * Mobile Responsive Styles
+ * Global mobile-first responsive CSS for admin panel
+ */
+
+/* Mobile breakpoints */
+@media (max-width: 768px) {
+
+    /* Ensure proper scaling on mobile */
+    html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    /* Remove tap highlight on iOS */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Increase touch target sizes (minimum 44px per Apple HIG) */
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Responsive tables - horizontal scroll */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+        /* Force horizontal scroll on small screens */
+    }
+
+    /* Stack cards vertically on mobile */
+    .stats-grid,
+    .categories-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Full-width modals on mobile */
+    [role="dialog"],
+    .modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Responsive forms */
+    form {
+        flex-direction: column;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-row>* {
+        width: 100% !important;
+    }
+
+    /* Smaller padding on mobile */
+    .health-dashboard,
+    .platform-dashboard,
+    main {
+        padding: 1rem !important;
+    }
+
+    /* Responsive header */
+    header h1 {
+        font-size: 1.5rem !important;
+    }
+
+    /* Hide descriptive text on mobile to save space */
+    .subtitle,
+    .description {
+        display: none;
+    }
+
+    /* Stack action buttons vertically */
+    .actions,
+    .button-group {
+        flex-direction: column;
+    }
+
+    .actions button,
+    .button-group button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Responsive sidebar toggle*/
+    .sidebar-toggle {
+        display: block !important;
+    }
+
+    /* Hide sidebar by default on mobile, show when .sidebar-open */
+    .sidebar:not(.sidebar-open) {
+        transform: translateX(-100%);
+    }
+
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        transition: transform 0.3s ease;
+    }
+
+    /* Overlay for sidebar */
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+
+    /* Adjust main content when sidebar is hidden */
+    .main-content {
+        margin-left: 0 !important;
+    }
+}
+
+/* Tablet breakpoint */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* Narrower sidebar on tablet */
+    .sidebar {
+        width: 200px;
+    }
+
+    /* Adjust grid columns */
+    .stats-grid,
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+
+    .sidebar-toggle,
+    .sidebar-overlay {
+        display: none !important;
+    }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Increase spacing for touch */
+    .nav-item,
+    .menu-item {
+        padding: 1rem !important;
+    }
+
+    /* Larger tap targets for icons */
+    .icon-button {
+        padding: 0.75rem !important;
+    }
+
+    /* Remove hover effects on touch devices */
+    *:hover {
+        background: inherit;
+    }
+
+    /* Use active states instead */
+    *:active {
+        opacity: 0.7;
+    }
+}
+
+/* Landscape mode adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+
+    /* Reduce vertical padding in landscape */
+    .health-dashboard,
+    .platform-dashboard {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    /* Compact headers in landscape */
+    header {
+        margin-bottom: 1rem !important;
+    }
+}

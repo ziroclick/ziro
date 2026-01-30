@@ -1,0 +1,52 @@
+# ZIRO Viewer Role Tests
+# Tests for viewer (read-only) role functionality
+# Best Practice: Use beforeAll for shared authentication
+
+suite: ZIRO Viewer Tests
+description: "Viewer role functionality tests"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: false
+  video: true
+  screenshots: true
+
+# Viewer user authentication - runs ONCE
+beforeAll:
+  - goto: /login
+  - wait: 'form'
+  - fill:
+      selector: '#email'
+      value: "viewer@ziro.local"
+  - fill:
+      selector: '#password'
+      value: "admin123"
+  - click: 'button:has-text("Sign in")'
+  - wait: 3000
+  - wait: 'h1'
+
+tests:
+  - id: viewer_dashboard_loads
+    name: "Viewer dashboard loads"
+    steps:
+      - goto: /
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Dashboard")'
+
+  - id: viewer_can_view_posts
+    name: "Viewer can view posts list"
+    steps:
+      - goto: /posts
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Posts")'
+      - visible: 'table'
+
+  - id: viewer_cannot_create
+    name: "Viewer cannot create new post"
+    steps:
+      - goto: /posts
+      - wait: 1000
+    expect:
+      - hidden: 'a:has-text("New Post")'

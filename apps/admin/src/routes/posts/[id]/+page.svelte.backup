@@ -1,0 +1,355 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
+  import {
+    Save,
+    Eye,
+    Settings,
+    Image,
+    Globe,
+    Search,
+    Plus,
+    X,
+    PanelRight,
+    ArrowLeft,
+    Loader2
+  } from 'lucide-svelte';
+  import TipTapEditor from '$lib/components/editor/TipTapEditor.svelte';
+  import SocialPublishPanel from '$lib/components/posts/UniversalPublishPanel.svelte';
+  import { postsStore } from '$lib/stores';
+  import { toastStore } from '$lib/stores/toast';
+  import type { Post } from '@ziro/types';
+
+  let id = '';
+  $: id = $page.params.id;
+
+  let isLoading = true;
+  let isSaving = false;
+  let post: Post | null = null;
+
+  let title = '';
+  let content = '';
+  let contentHtml = '';
+  let status: 'draft' | 'published' | 'scheduled' = 'draft';
+  let showSidebar = true;
+  let selectedCategory = '';
+  let tags: string[] = [];
+  let newTag = '';
+  let featuredImage: string | null = null;
+  let publishDate = '';
+  let seoTitle = '';
+  let seoDescription = '';
+
+  const categories = [
+    { id: '1', name: 'Tutorial' },
+    { id: '2', name: 'News' },
+    { id: '3', name: 'Documentation' },
+    { id: '4', name: 'Tips & Tricks' },
+  ];
+
+  function addTag() {
+    if (newTag && !tags.includes(newTag)) {
+      tags = [...tags, newTag];
+      newTag = '';
+    }
+  }
+
+  function removeTag(tag: string) {
+    tags = tags.filter((t) => t !== tag);
+  }
+
+  onMount(async () => {
+    if (!id) return;
+
+    try {
+      const existing = await postsStore.getById(id);
+      if (!existing) {
+        toastStore.error('Post not found');
+        goto('/posts');
+        return;
+      }
+
+      post = existing;
+
+      const anyPost = existing as any;
+      title = existing.title || '';
+      const existingContent = anyPost.contentHtml || anyPost.content || '';
+      content = existingContent;
+      contentHtml = existingContent;
+      status = (anyPost.status as 'draft' | 'published' | 'scheduled') || 'draft';
+      selectedCategory = anyPost.categoryId || '';
+      featuredImage = anyPost.featuredImage || null;
+      seoTitle = anyPost.seoTitle || existing.title || '';
+      seoDescription = anyPost.seoDescription || '';
+      publishDate = anyPost.publishedAt || '';
+    } catch (error) {
+      console.error(error);
+      toastStore.error('Error loading post');
+      goto('/posts');
+    } finally {
+      isLoading = false;
+    }
+  });
+
+  async function handleSave() {
+    if (!title.trim()) {
+      toastStore.error('Please enter a title');
+      return;
+    }
+
+    isSaving = true;
+
+    try {
+      const updated = await postsStore.update(id, {
+        title: title.trim(),
+        content: contentHtml || content,
+        status,
+        categoryId: selectedCategory || undefined,
+      } as Partial<Post>);
+
+      if (updated) {
+        toastStore.success('Post updated successfully!');
+      } else {
+        toastStore.error('Failed to update post');
+      }
+    } catch (error) {
+      console.error(error);
+      toastStore.error('An error occurred while saving');
+    } finally {
+      isSaving = false;
+    }
+  }
+</script>
+
+<svelte:head>
+  <title>{title ? `${title} | Edit Post` : 'Edit Post'} | ZIRO Admin</title>
+</svelte:head>
+
+{#if isLoading}
+  <div class="h-full flex items-center justify-center">
+    <Loader2 class="w-8 h-8 animate-spin text-[var(--accent-primary)]" />
+  </div>
+{:else if !post}
+  <div class="h-full flex items-center justify-center">
+    <div class="glass-card p-8 text-center">
+      <h1 class="text-xl font-semibold mb-2">Post not found</h1>
+      <p class="text-[var(--text-secondary)] mb-4">The post you are looking for does not exist.</p>
+      <a href="/posts" class="btn-primary">Back to Posts</a>
+    </div>
+  </div>
+{:else}
+  <div class="h-full flex flex-col bg-[var(--bg-base)]">
+    <!-- Header -->
+    <header class="h-14 flex items-center justify-between px-4 border-b border-[var(--border-default)] bg-[var(--bg-surface)] backdrop-blur-md z-10">
+      <div class="flex items-center gap-4">
+        <a href="/posts" class="btn-icon btn-ghost" title="Back">
+          <ArrowLeft class="w-5 h-5" />
+        </a>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-medium text-[var(--text-secondary)]">
+            {status === 'draft' ? 'Draft' : status === 'scheduled' ? 'Scheduled' : 'Published'}
+          </span>
+          {#if isSaving}
+            <span class="text-xs text-[var(--text-tertiary)] animate-pulse">Saving...</span>
+          {/if}
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <button class="btn-ghost text-sm hidden sm:flex" title="Preview">
+          <Eye class="w-4 h-4 mr-2" />
+          Preview
+        </button>
+        <button 
+          class="btn-primary text-sm" 
+          on:click={handleSave} 
+          disabled={isSaving}
+        >
+          <Save class="w-4 h-4 mr-2" />
+          Save
+        </button>
+        <div class="w-px h-6 bg-[var(--border-default)] mx-2"></div>
+        <button 
+          class="btn-icon btn-ghost {showSidebar ? 'bg-[var(--bg-elevated)]' : ''}"
+          on:click={() => showSidebar = !showSidebar}
+          title="Toggle Settings"
+        >
+          <PanelRight class="w-5 h-5" />
+        </button>
+      </div>
+    </header>
+
+    <!-- Editor Area -->
+    <div class="flex-1 flex overflow-hidden">
+      <!-- Main Editor -->
+      <div class="flex-1 overflow-y-auto">
+        <div class="max-w-3xl mx-auto py-12 px-8 space-y-8">
+          <!-- Title -->
+          <input
+            type="text"
+            placeholder="Post Title"
+            class="w-full text-4xl md:text-5xl font-bold bg-transparent border-none outline-none placeholder:text-[var(--text-tertiary)]"
+            bind:value={title}
+          />
+
+          <!-- TipTap WYSIWYG Editor -->
+          {#await import('$lib/components/editor/TipTapEditor.svelte') then { default: TipTapEditor }}
+            <div class="prose prose-lg dark:prose-invert max-w-none">
+              <svelte:component
+                this={TipTapEditor}
+                {content}
+                placeholder="Tell your story..."
+                on:update={(e) => {
+                  contentHtml = e.detail.html;
+                  content = e.detail.html;
+                }}
+              />
+            </div>
+          {:catch}
+            <textarea
+              placeholder="Start writing..."
+              class="w-full min-h-[500px] bg-transparent border-none outline-none resize-none text-lg leading-relaxed font-serif"
+              bind:value={content}
+            ></textarea>
+          {/await}
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      {#if showSidebar}
+        <aside class="w-80 border-l border-[var(--border-default)] bg-[var(--bg-surface)] overflow-y-auto transition-all duration-300">
+          <div class="p-5 space-y-8">
+            <!-- Publish Settings -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Publishing</h3>
+              <div class="space-y-3">
+                <div>
+                  <label class="text-sm font-medium block mb-1.5">Status</label>
+                  <select class="input" bind:value={status}>
+                    <option value="draft">Draft</option>
+                    <option value="published">Published</option>
+                    <option value="scheduled">Scheduled</option>
+                  </select>
+                </div>
+                {#if status === 'scheduled'}
+                  <div class="animate-in slide-in-from-top-2">
+                    <label class="text-sm font-medium block mb-1.5">Publish Date</label>
+                    <input type="datetime-local" class="input" bind:value={publishDate} />
+                  </div>
+                {/if}
+              </div>
+            </div>
+
+            <hr class="border-[var(--border-default)]" />
+
+            <!-- Featured Image -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Featured Image</h3>
+              {#if featuredImage}
+                <div class="relative group">
+                  <img src={featuredImage} alt="Featured" class="w-full rounded-lg border border-[var(--border-default)]" />
+                  <button
+                    class="absolute top-2 right-2 p-1.5 bg-black/60 hover:bg-black/80 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                    on:click={() => (featuredImage = null)}
+                  >
+                    <X class="w-4 h-4" />
+                  </button>
+                </div>
+              {:else}
+                <button class="w-full h-32 border-2 border-dashed border-[var(--border-default)] rounded-lg flex flex-col items-center justify-center text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-all bg-[var(--bg-base)] hover:bg-[var(--bg-surface)]">
+                  <Image class="w-6 h-6 mb-2" />
+                  <span class="text-sm font-medium">Add Image</span>
+                </button>
+              {/if}
+            </div>
+
+            <hr class="border-[var(--border-default)]" />
+
+            <!-- Organization -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Organization</h3>
+              
+              <!-- Category -->
+              <div>
+                <label class="text-sm font-medium block mb-1.5">Category</label>
+                <select class="input" bind:value={selectedCategory}>
+                  <option value="">Uncategorized</option>
+                  {#each categories as cat}
+                    <option value={cat.id}>{cat.name}</option>
+                  {/each}
+                </select>
+              </div>
+
+              <!-- Tags -->
+              <div>
+                <label class="text-sm font-medium block mb-1.5">Tags</label>
+                <div class="flex gap-2 mb-2">
+                  <input
+                    type="text"
+                    placeholder="Add tag..."
+                    class="input flex-1"
+                    bind:value={newTag}
+                    on:keydown={(e) => e.key === 'Enter' && addTag()}
+                  />
+                  <button class="btn-secondary px-3" on:click={addTag}>
+                    <Plus class="w-4 h-4" />
+                  </button>
+                </div>
+                {#if tags.length > 0}
+                  <div class="flex flex-wrap gap-2">
+                    {#each tags as tag}
+                      <span class="px-2 py-1 bg-[var(--bg-elevated)] border border-[var(--border-default)] rounded-md text-xs font-medium flex items-center gap-1">
+                        {tag}
+                        <button on:click={() => removeTag(tag)} class="hover:text-[var(--error)] ml-1">
+                          <X class="w-3 h-3" />
+                        </button>
+                      </span>
+                    {/each}
+                  </div>
+                {/if}
+              </div>
+            </div>
+
+            <hr class="border-[var(--border-default)]" />
+
+            <!-- SEO -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">SEO</h3>
+              <div class="space-y-3">
+                <div>
+                  <label class="text-sm font-medium block mb-1.5">Meta Title</label>
+                  <input
+                    type="text"
+                    class="input"
+                    bind:value={seoTitle}
+                    placeholder={title || 'Post title'}
+                  />
+                  <div class="text-xs text-[var(--text-tertiary)] mt-1 text-right">{seoTitle.length || title.length}/60</div>
+                </div>
+                <div>
+                  <label class="text-sm font-medium block mb-1.5">Meta Description</label>
+                  <textarea
+                    class="input min-h-[100px] resize-y"
+                    bind:value={seoDescription}
+                    placeholder="Brief description for search engines..."
+                  ></textarea>
+                  <div class="text-xs text-[var(--text-tertiary)] mt-1 text-right">{seoDescription.length}/160</div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-[var(--border-default)]" />
+
+            <!-- Social Publishing -->
+            <SocialPublishPanel 
+              {title}
+              content={contentHtml}
+              postId={id}
+            />
+          </div>
+        </aside>
+      {/if}
+    </div>
+  </div>
+{/if}

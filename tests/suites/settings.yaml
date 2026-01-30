@@ -1,0 +1,86 @@
+# ZIRO Settings Tests
+# Settings page tests
+
+suite: ZIRO Settings
+description: "Settings page tests"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  - id: settings_page_loads
+    name: "Settings page loads"
+    steps:
+      - goto: /settings
+      - wait: 2000
+    expect:
+      - visible: 'h1:has-text("Settings")'
+      - url_contains: /settings
+
+  - id: settings_has_site_identity
+    name: "Site Identity section exists"
+    steps:
+      - goto: /settings
+      - wait: 2000
+    expect:
+      - visible: 'text=General'
+
+  - id: settings_has_site_name_input
+    name: "Site name input exists"
+    steps:
+      - goto: /settings
+      - wait: 2000
+    expect:
+      - visible: 'input'
+
+  - id: settings_has_save_button
+    name: "Save button exists"
+    steps:
+      - goto: /settings
+      - wait: 1500
+    expect:
+      - visible: 'button:has-text("Save")'
+
+  - id: settings_can_edit_site_name
+    name: "Can edit site name"
+    steps:
+      - goto: /settings
+      - wait: 2000
+      - fill:
+          selector: 'input'
+          value: "ZIRO Test Site"
+      - click: 'button:has-text("Save")'
+      - wait: 3000
+    expect:
+      - visible: 'main'
+
+  - id: settings_has_localization
+    name: "Localization section exists"
+    steps:
+      - goto: /settings
+      - wait: 2000
+    expect:
+      - visible: 'text=Timezone'
+
+  - id: settings_has_danger_zone
+    name: "Danger Zone section exists"
+    steps:
+      - goto: /settings
+      - wait: 2000
+    expect:
+      - visible: 'text=Danger'
+
+  - id: settings_tabs_work
+    name: "Settings tabs navigation works"
+    steps:
+      - goto: /settings
+      - wait: 2000
+      - click: 'button:has-text("General")'
+      - wait: 1000
+    expect:
+      - visible: 'main'

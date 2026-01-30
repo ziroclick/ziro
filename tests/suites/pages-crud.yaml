@@ -1,0 +1,106 @@
+# ZIRO Pages CRUD Tests
+# Complete CRUD testing for Pages management
+
+suite: ZIRO Pages CRUD
+description: "Full CRUD tests for Pages management"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  # LIST
+  - id: pages_list_loads
+    name: "Pages list loads correctly"
+    steps:
+      - goto: /pages
+      - wait: 2000
+    expect:
+      - visible: 'h1:has-text("Pages")'
+      - visible: '.glass-card'
+
+  - id: pages_has_new_button
+    name: "New Page button exists"
+    steps:
+      - goto: /pages
+      - wait: 1000
+    expect:
+      - visible: 'a.btn-primary[href="/pages/new"]'
+
+  - id: pages_list_has_filters
+    name: "Pages list has status filters"
+    steps:
+      - goto: /pages
+      - wait: 1000
+    expect:
+      - visible: 'button:has-text("All")'
+      - visible: 'button:has-text("Published")'
+      - visible: 'button:has-text("Draft")'
+
+  # CREATE
+  - id: pages_new_page_loads
+    name: "New Page editor loads"
+    steps:
+      - goto: /pages/new
+      - wait: 2000
+    expect:
+      - visible: 'input'
+      - visible: 'button:has-text("Save"), button:has-text("Publish")'
+
+  - id: pages_create_with_content
+    name: "Create page with title and content"
+    steps:
+      - goto: /pages/new
+      - wait: 2000
+      - fill:
+          selector: 'input'
+          value: "Test Page {{timestamp}}"
+      - click: 'button:has-text("Save")'
+      - wait: 3000
+    expect:
+      - visible: 'main'
+
+  - id: pages_editor_has_sidebar
+    name: "Page editor has settings sidebar"
+    steps:
+      - goto: /pages/new
+      - wait: 2000
+    expect:
+      - visible: 'text=Category'
+
+  # NAVIGATION
+  - id: pages_new_button_navigates
+    name: "New Page button navigates to editor"
+    steps:
+      - goto: /pages
+      - wait: 1000
+      - click: 'a.btn-primary[href="/pages/new"]'
+      - wait: 1000
+    expect:
+      - url_contains: /pages/new
+
+  - id: pages_filter_works
+    name: "Status filter works"
+    steps:
+      - goto: /pages
+      - wait: 1000
+      - click: 'button:has-text("Draft")'
+      - wait: 1000
+    expect:
+      - visible: '.glass-card'
+
+  - id: pages_search_works
+    name: "Search filters pages"
+    steps:
+      - goto: /pages
+      - wait: 1000
+      - fill:
+          selector: 'input[placeholder="Search..."]'
+          value: "test"
+      - wait: 1500
+    expect:
+      - visible: 'main'

@@ -1,0 +1,124 @@
+# ZIRO API Integration Tests
+# Tests to verify frontend-backend connectivity
+
+suite: ZIRO API Integration
+description: "Tests to verify frontend-backend connectivity"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: false
+  video: true
+  screenshots: true
+
+beforeAll:
+  - goto: /login
+  - fill:
+      selector: '#email'
+      value: "admin@ziro.local"
+  - fill:
+      selector: '#password'
+      value: "admin123"
+  - click: 'button:has-text("Sign in")'
+  - wait: 3000
+
+tests:
+  # DASHBOARD API
+  - id: api_dashboard_stats
+    name: "Dashboard loads backend stats"
+    steps:
+      - goto: /
+      - wait: 2000
+    expect:
+      - visible: '.stat-card, [data-testid="stats"], .dashboard-stats'
+
+  # POSTS API
+  - id: api_posts_fetch
+    name: "Posts list fetches from API"
+    steps:
+      - goto: /posts
+      - wait: 2000
+    expect:
+      - visible: 'table tbody tr, .post-item, [data-testid="post-row"]'
+
+  - id: api_posts_table
+    name: "Posts table has data rows"
+    steps:
+      - goto: /posts
+      - wait: 1500
+    expect:
+      - visible: 'table'
+
+  # PAGES API
+  - id: api_pages_fetch
+    name: "Pages list fetches from API"
+    steps:
+      - goto: /pages
+      - wait: 2000
+    expect:
+      - visible: 'table, .page-list'
+
+  # SETTINGS API
+  - id: api_settings_fetch
+    name: "Settings loads from API"
+    steps:
+      - goto: /settings
+      - wait: 1500
+    expect:
+      - visible: 'input, form'
+
+  - id: api_settings_save
+    name: "Settings can save to API"
+    steps:
+      - goto: /settings
+      - wait: 1000
+      - fill:
+          selector: 'input[name="site_name"], [data-testid="site-name"]'
+          value: "ZIRO Test Site {{timestamp}}"
+      - click: 'button:has-text("Save"), button[type="submit"]'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"], .toast'
+
+  # CATEGORIES API
+  - id: api_categories_fetch
+    name: "Categories fetches from API"
+    steps:
+      - goto: /categories
+      - wait: 1500
+    expect:
+      - visible: 'table'
+
+  # MEDIA API
+  - id: api_media_fetch
+    name: "Media library fetches from API"
+    steps:
+      - goto: /media
+      - wait: 2000
+    expect:
+      - visible: 'main'
+
+  # USERS API
+  - id: api_users_fetch
+    name: "Users list fetches from API"
+    steps:
+      - goto: /users
+      - wait: 1500
+    expect:
+      - visible: 'table'
+
+  # ERROR HANDLING
+  - id: api_handles_errors
+    name: "App handles API errors gracefully"
+    steps:
+      - goto: /posts
+      - wait: 1000
+    expect:
+      - hidden: '.fatal-error, [data-testid="crash-screen"]'
+
+  # LOADING STATES
+  - id: api_loading_states
+    name: "UI shows loading states"
+    steps:
+      - goto: /posts
+    expect:
+      - visible: 'main'

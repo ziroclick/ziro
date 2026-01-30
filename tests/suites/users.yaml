@@ -1,0 +1,63 @@
+# ZIRO Users Management Tests
+# Tests for Users management
+
+suite: ZIRO Users
+description: "Tests for Users management"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  - id: users_list_loads
+    name: "Users list loads"
+    steps:
+      - goto: /users
+      - wait: 2000
+    expect:
+      - url_contains: /users
+      - visible: 'h1:has-text("Users")'
+
+  - id: users_has_role_filter
+    name: "Role filter exists"
+    steps:
+      - goto: /users
+      - wait: 1500
+    expect:
+      - visible: 'button:has-text("All")'
+
+  - id: users_shows_table
+    name: "Users table visible"
+    steps:
+      - goto: /users
+      - wait: 2000
+    expect:
+      - visible: '.glass-card'
+
+  - id: users_shows_admin
+    name: "Shows admin user in list"
+    steps:
+      - goto: /users
+      - wait: 2000
+    expect:
+      - visible: 'text=admin@ziro.local'
+
+  - id: users_has_role_badges
+    name: "Users have role badges"
+    steps:
+      - goto: /users
+      - wait: 2000
+    expect:
+      - visible: 'text=Admin'
+
+  - id: users_can_invite
+    name: "Invite user button exists"
+    steps:
+      - goto: /users
+      - wait: 1000
+    expect:
+      - visible: 'button:has-text("Invite"), a:has-text("Invite")'

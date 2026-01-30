@@ -1,0 +1,139 @@
+# ZIRO Tools Suite Tests
+# Tests for various admin tools
+
+suite: ZIRO Tools Suite
+description: "Tests for various admin tools"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  # FORMS
+  - id: forms_page_loads
+    name: "Forms page loads"
+    steps:
+      - goto: /tools/forms
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/forms
+      - visible: 'h1'
+
+  - id: forms_has_create
+    name: "Create form button exists"
+    steps:
+      - goto: /tools/forms
+    expect:
+      - visible: 'a.btn-primary[href*="new"]'
+
+  # NEWSLETTER
+  - id: newsletter_page_loads
+    name: "Newsletter page loads"
+    steps:
+      - goto: /tools/newsletter
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/newsletter
+      - visible: 'h1'
+
+  - id: newsletter_has_subscribers
+    name: "Subscribers section exists"
+    steps:
+      - goto: /tools/newsletter
+    expect:
+      - visible: 'button:has-text("Subscribers")'
+
+  # SEO
+  - id: seo_page_loads
+    name: "SEO page loads"
+    steps:
+      - goto: /tools/seo
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/seo
+      - visible: 'h1'
+
+  # ANALYTICS
+  - id: analytics_page_loads
+    name: "Analytics page loads"
+    steps:
+      - goto: /tools/analytics
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/analytics
+      - visible: 'h1'
+
+  - id: analytics_has_charts
+    name: "Charts/graphs exist"
+    steps:
+      - goto: /tools/analytics
+      - wait: 1500
+    expect:
+      - visible: '.h-48, text="Traffic Overview"'
+
+  # IMPORT
+  - id: import_page_loads
+    name: "Import page loads"
+    steps:
+      - goto: /tools/import
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/import
+      - visible: 'h1'
+
+  # CLONE DESIGN
+  - id: clone_design_loads
+    name: "Clone Design page loads"
+    steps:
+      - goto: /tools/clone-design
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/clone-design
+      - visible: 'h1'
+
+  - id: clone_has_url_input
+    name: "URL input exists"
+    steps:
+      - goto: /tools/clone-design
+    expect:
+      - visible: 'input[type="url"]'
+
+  # BIO-LINKS
+  - id: biolinks_page_loads
+    name: "Bio Links page loads"
+    steps:
+      - goto: /tools/bio-links
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/bio-links
+      - visible: 'h1'
+
+  - id: biolinks_has_link_builder
+    name: "Link builder exists"
+    steps:
+      - goto: /tools/bio-links
+    expect:
+      # Use specific class to avoid ambiguity if multiple buttons exist
+      - visible: 'button.btn-primary:has-text("Add Link")'
+
+  # CALENDAR
+  - id: calendar_page_loads
+    name: "Calendar page loads"
+    steps:
+      - goto: /tools/calendar
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/calendar
+      - visible: 'h1'
+
+  - id: calendar_has_view
+    name: "Calendar view visible"
+    steps:
+      - goto: /tools/calendar
+      - wait: 1500
+    expect:
+      - visible: '.grid-cols-7'

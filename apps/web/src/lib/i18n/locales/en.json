@@ -1,0 +1,134 @@
+{
+    "nav": {
+        "home": "Home",
+        "blog": "Insights",
+        "features": "Platform",
+        "pricing": "Pricing",
+        "about": "Company",
+        "contact": "Contact"
+    },
+    "hero": {
+        "badge": "ENTERPRISE CONTENT ORCHESTRATION",
+        "title_line1": "UNIFIED CONTENT.",
+        "title_line2": "GLOBAL REACH.",
+        "subtitle": "A centralized hub for content distribution. Orchestrate your blog, social media, and digital presence from a single enterprise-grade dashboard with intelligent adaptation.",
+        "cta_primary": "START TRIAL",
+        "cta_secondary": "VIEW DEMO",
+        "stats": {
+            "users": "2,400+ Enterprises",
+            "rating": "4.9/5 Satisfaction",
+            "uptime": "99.99% SLA"
+        }
+    },
+    "pain_points": {
+        "title": "OPERATIONAL CHALLENGES",
+        "items": [
+            "Fragmented content workflows",
+            "Redundant tool subscriptions",
+            "Security & maintenance overhead",
+            "Suboptimal performance metrics"
+        ],
+        "solution": "ziro.click = Integrated Ecosystem."
+    },
+    "demo": {
+        "title": "SEAMLESS DISTRIBUTION",
+        "subtitle": "Author once, distribute globally. Automated adaptation ensures consistency everywhere."
+    },
+    "features": {
+        "title": "PLATFORM CAPABILITIES",
+        "subtitle": "A comprehensive suite for digital experience management.",
+        "multi_platform": {
+            "title": "Omnichannel Distribution",
+            "description": "Native integration with LinkedIn, Twitter, Medium, and more key channels."
+        },
+        "ai_adaptation": {
+            "title": "Intelligent Adaptation",
+            "description": "Context-aware rewriting ensures optimal engagement across different platforms."
+        },
+        "events": {
+            "title": "Event Management",
+            "description": "Integrated scheduling and registration system."
+        },
+        "products": {
+            "title": "Commerce Integration",
+            "description": "Direct-to-consumer catalog capabilities without middleware."
+        },
+        "editor": {
+            "title": "Component Editor",
+            "description": "Intuitive visual composition with strict brand guardrails."
+        },
+        "speed": {
+            "title": "Edge Performance",
+            "description": "Deployed on global edge infrastructure for sub-100ms latency."
+        }
+    },
+    "pricing": {
+        "title": "LICENSING",
+        "subtitle": "Transparent pricing models for teams of all sizes.",
+        "per_month": "/mo",
+        "start_trial": "START TRIAL",
+        "popular": "ENTERPRISE CHOICE",
+        "plans": {
+            "starter": {
+                "name": "CORE",
+                "price": "$19",
+                "features": [
+                    "1 Workspace",
+                    "5 Connected Channels",
+                    "100 Monthly Posts",
+                    "Standard Analytics"
+                ]
+            },
+            "pro": {
+                "name": "PROFESSIONAL",
+                "price": "$49",
+                "features": [
+                    "3 Workspaces",
+                    "15 Connected Channels",
+                    "Unlimited Publishing",
+                    "Advanced Analytics",
+                    "AI Assistance"
+                ]
+            },
+            "business": {
+                "name": "BUSINESS",
+                "price": "$69",
+                "features": [
+                    "10 Workspaces",
+                    "50 Connected Channels",
+                    "Unlimited Publishing",
+                    "Premier Analytics",
+                    "AI Assistance",
+                    "Custom Domain"
+                ]
+            },
+            "agency": {
+                "name": "ENTERPRISE",
+                "price": "$108",
+                "features": [
+                    "Unlimited Workspaces",
+                    "Unlimited Channels",
+                    "Unlimited Publishing",
+                    "White Labeling",
+                    "SLA Support",
+                    "API Access"
+                ]
+            }
+        }
+    },
+    "testimonials": {
+        "title": "EXECUTIVE FEEDBACK",
+        "subtitle": "Trusted by industry leaders for digital transformation."
+    },
+    "cta": {
+        "title": "ACCELERATE DEPLOYMENT",
+        "subtitle": "Begin your 14-day evaluation. No commitment required.",
+        "button": "GET STARTED"
+    },
+    "footer": {
+        "product": "Platform",
+        "company": "Organization",
+        "legal": "Compliance",
+        "copyright": "© 2024 ziro.click. All rights reserved."
+    }
+}

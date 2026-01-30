@@ -1,0 +1,46 @@
+# ZIRO Vertical Test: Blog
+# Focus: Comprehensive testing of the Blog/Posts vertical
+
+suite: Vertical - Blog
+description: "End-to-end vertical testing for Blog functionality (Posts, Categories, Tags)"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+
+tests:
+  - id: blog_vertical_listing
+    name: "Blog Listing: Grid & Search"
+    steps:
+      - goto: /posts
+      - wait: 1000
+      - fill:
+          selector: 'input[placeholder="Search..."]'
+          value: "welcome"
+      - wait: 1000
+    expect:
+      - visible: 'h1:has-text("Posts")'
+
+  - id: blog_vertical_creation
+    name: "Blog Creation: Full Post Flow"
+    steps:
+      - goto: /posts/new
+      - fill:
+          selector: 'input[placeholder="Post Title"]'
+          value: "Vertical Test Blog {{timestamp}}"
+      - fill:
+          selector: '.ProseMirror'
+          value: "This is a comprehensive test of the blog vertical."
+      - click: 'button:has-text("Save")'
+      - wait: 2000
+    expect:
+      - visible: '.toast:has-text("success")'
+
+  - id: blog_vertical_settings
+    name: "Blog Settings: Activation & Config"
+    steps:
+      - goto: /posts/settings
+      - wait: 500
+    expect:
+      - visible: 'h1:has-text("Blog Settings")'

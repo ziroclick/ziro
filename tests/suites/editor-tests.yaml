@@ -1,0 +1,63 @@
+# ZIRO Editor Role Tests
+# Tests for editor role functionality
+# Best Practice: Use beforeAll for shared authentication
+
+suite: ZIRO Editor Tests
+description: "Editor role functionality tests"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: false
+  video: true
+  screenshots: true
+
+# Editor user authentication - runs ONCE
+beforeAll:
+  - goto: /login
+  - wait: 'form'
+  - fill:
+      selector: '#email'
+      value: "editor@ziro.local"
+  - fill:
+      selector: '#password'
+      value: "admin123"
+  - click: 'button:has-text("Sign in")'
+  - wait: 3000
+  - wait: 'h1'
+
+tests:
+  - id: editor_dashboard_loads
+    name: "Editor dashboard loads"
+    steps:
+      - goto: /
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Dashboard")'
+
+  - id: editor_can_access_posts
+    name: "Editor can access posts section"
+    steps:
+      - goto: /posts
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Posts")'
+      - visible: 'a:has-text("New Post")'
+
+  - id: editor_can_create_post
+    name: "Editor can create new post"
+    steps:
+      - goto: /posts
+      - wait: 'a:has-text("New Post")'
+      - click: 'a:has-text("New Post")'
+      - wait: '[placeholder*="title" i]'
+    expect:
+      - visible: '[placeholder*="title" i]'
+      - visible: 'button:has-text("Save"), button:has-text("Publish")'
+
+  - id: editor_cannot_access_settings
+    name: "Editor cannot access admin settings"
+    steps:
+      - goto: /settings
+      - wait: 2000
+    expect:
+      - visible: 'text=Access Denied, text=Forbidden'

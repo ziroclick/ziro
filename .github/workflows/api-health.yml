@@ -1,0 +1,45 @@
+name: API Health Monitor
+
+on:
+  schedule:
+    # Cada 15 minutos en producción
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          
+      - name: Install dependencies
+        run: |
+          cd ${{ github.workspace }}
+          pnpm install
+          
+      - name: Run API Health Check
+        run: |
+          cd ${{ github.workspace }}
+          API_URL=${{ secrets.API_URL }} pnpm exec playwright test api-health-check.spec.ts --reporter=list
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          
+      - name: Check Results
+        if: failure()
+        run: |
+          echo "🚨 API Health Check Failed!"
+          echo "Check the logs above for missing endpoints"
+          
+      - name: Notify Slack (opcional)
+        if: failure()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data '{"text":"🚨 ZIRO API Health Check Failed! Check GitHub Actions"}' \
+            ${{ secrets.SLACK_WEBHOOK }}

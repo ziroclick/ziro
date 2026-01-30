@@ -1,0 +1,51 @@
+# ZIRO Team Management Tests
+# Tests for adding and removing team members
+
+suite: Team Management
+description: "Tests for Team Settings and Invitation flow"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+tests:
+  - id: team_page_loads
+    name: "Team page loads"
+    steps:
+      - goto: /settings/team
+      - wait: 2000
+    expect:
+      - visible: 'h1:has-text("Team Members")'
+      - url_contains: /settings/team
+
+  - id: invite_member_form
+    name: "Can open invite form"
+    steps:
+      - goto: /settings/team
+      - wait: 1000
+      - click: 'button:has-text("Add Member")'
+      - wait: 500
+    expect:
+      - visible: 'h3:has-text("Add New Member")'
+      - visible: 'input[type="email"]'
+
+  - id: add_member_flow
+    name: "Can invite a new member"
+    steps:
+      - goto: /settings/team
+      - wait: 2000
+      - click: 'button:has-text("Add Member")'
+      - wait: 500
+      - fill:
+          selector: 'input[placeholder="John Doe"]'
+          value: "QA Automator"
+      - fill:
+          selector: 'input[type="email"]'
+          value: "qa-auto@ziro.app"
+      - click: 'button:has-text("Add Member"):visible'
+      - wait: 3000
+    expect:
+      - visible: 'text=QA Automator'
+      - visible: 'text=qa-auto@ziro.app'

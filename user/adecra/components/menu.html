@@ -1,0 +1,923 @@
+<!-- Menu Component -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <!-- Top bar -->
+  <div style="background-color: #459DDC;" class="text-white text-sm py-3">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 xl:grid-cols-2 text-center gap-3">
+        <!-- Contact info -->
+        <div class="flex flex-wrap justify-center xl:justify-start items-center gap-x-6 gap-y-2 text-xs">
+          <span class="flex items-center whitespace-nowrap">
+            <i class="fas fa-phone mr-2"></i>
+            (011) 2253-1655
+          </span>
+          <span class="flex items-center whitespace-nowrap">
+            <i class="fas fa-phone mr-2"></i>
+            (011) 4379-4508
+          </span>
+          <span class="flex items-center whitespace-nowrap">
+            <i class="fas fa-envelope mr-2"></i>
+            info@adecra.org.ar
+          </span>
+          <span class="flex items-center whitespace-nowrap">
+            <i class="fas fa-map-marker-alt mr-2"></i>
+            Montevideo 459 Piso 10° - CABA
+          </span>
+        </div>
+        <!-- Top buttons -->
+        <div class="flex flex-wrap justify-center xl:justify-end gap-3 text-xs">
+          <a href="#"
+            class="border border-white text-white px-4 py-2 rounded-full hover:bg-white hover:text-blue-600 transition-colors whitespace-nowrap">
+            <i class="fas fa-podcast mr-2"></i>Podcast Bitácora Salud
+          </a>
+          <a href="#"
+            class="border border-white text-white px-4 py-2 rounded-full hover:bg-white hover:text-blue-600 transition-colors whitespace-nowrap">
+            <i class="fas fa-gift mr-2"></i>Beneficios para asociados
+          </a>
+          <a href="#"
+            class="bg-white text-black px-4 py-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap">
+            <i class="fas fa-user mr-2"></i>Acceso Socios
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main navigation -->
+  <nav class="relative bg-white border-b">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center flex-shrink-0">
+          <img src="images/logo.png" alt="Adecra + Cedim" class="h-12">
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" class="xl:hidden text-gray-700 hover:text-blue-600 focus:outline-none">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden xl:flex items-center space-x-4">
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs whitespace-nowrap px-2 py-1"
+              style="color: #459DDC;">
+              Institucional
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Institucional</h4>
+                <div class="p-4 grid grid-cols-5 gap-2 text-center">
+                  <a href="adecra-cedim.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Adecra+Cedim</a>
+                  <a href="staff.html#comision-adecra" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Comisión Directiva</a>
+                  <a href="staff.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Staff</a>
+                  <a href="asociados.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Asociados</a>
+                  <a href="asocia-tu-institucion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Asociá a tu institución</a>
+                  <div class="relative group servicios-dropdown">
+                    <button type="button" class="servicios-toggle text-white p-3 rounded text-sm w-full"
+                      style="background-color: #459DDC;">
+                      <span class="font-semibold">Servicios</span>
+                      <i class="fas fa-chevron-right text-xs ml-2"></i>
+                    </button>
+                    <div
+                      class="servicios-menu hidden absolute left-0 top-full mt-2 w-64 bg-white shadow-lg rounded-lg transition-all duration-300 z-50">
+                      <a href="servicios.html#generales"
+                        class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Sector salud
+                        general</a>
+                      <a href="servicios-para-asociados.html"
+                        class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Exclusivos para
+                        asociados</a>
+                    </div>
+                  </div>
+                  <a href="gestiones.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Gestiones</a>
+                  <a href="prensa.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Prensa</a>
+                  <a href="rse.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">RSE</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs px-2 py-1 leading-tight" style="color: #459DDC;">
+              <span class="flex flex-col items-center text-center">
+                <span>Convenio Colectivo</span>
+                <span>de Trabajo</span>
+              </span>
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Convenio colectivo de trabajo</h4>
+                <div class="p-4 grid grid-cols-5 gap-2 text-center">
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">108/75 FATSA</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">122/75 FATSA</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">619/11 AMAP</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">809/25 AMRA</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs px-2 py-1 leading-tight" style="color: #459DDC;">
+              <span class="flex flex-col items-center text-center">
+                <span>Investigaciones</span>
+                <span>económicas</span>
+              </span>
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Investigaciones económicas</h4>
+                <div class="py-4 grid grid-cols-3 gap-2">
+                  <div class="p-4 rounded grid grid-cols-2 gap-2" style="background-color: #459DDC;">
+                    <div class="col-4">
+                      <a href="#" class="text-white py-2 rounded text-md hover:opacity-90"><b>Índice de
+                          costos</b></a>
+                      <p class="text-white text-sm py-2">
+                        El Índice de Costos para la Atención Médica que elabora Adecra+Cedim mide la variación de los
+                        precios de los principales insumos que las instituciones privadas de salud utilizan para
+                        producir atención médica.
+                      </p>
+                    </div>
+                    <div class="flex flex-col col-8">
+                      <a href="staff.html" class="text-white p-3 border-b border-white text-sm hover:opacity-90">Índice
+                        de costos
+                        para la atención médica</a>
+                      <a href="staff.html" class="text-white p-3 border-b border-white text-sm hover:opacity-90">Índice
+                        de costos
+                        individual</a>
+                      <div class="relative group servicios-dropdown">
+                        <button type="button" class="servicios-toggle text-white p-3 rounded text-sm w-full text-left">
+                          <span class="font-semibold">Informes económicos - pandemia Covid-19</span>
+                          <i class="fas fa-chevron-right text-xs ml-2"></i>
+                        </button>
+                        <div
+                          class="servicios-menu hidden absolute left-0 top-full mt-2 w-64 bg-white shadow-lg rounded-lg transition-all duration-300 z-50">
+                          <a href="servicios.html#generales"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Índice de Costos
+                            Covid-19</a>
+                          <a href="servicios.html#asociados"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Informes
+                            Medicamentos UTI</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="px-4 grid grid-cols-3 gap-2 col-span-2">
+                    <div class="flex flex-col">
+                      <a href="#" class="w-full text-white text-center p-3 rounded text-sm hover:opacity-90"
+                        style="background-color: #459DDC;">Estudios Económicos Anuales</a>
+                      <p class="text-black text-sm mt-2">Análisis anual de la situación económica del sector salud
+                        privado con estadísticas y proyecciones.</p>
+                    </div>
+                    <div class="flex flex-col">
+                      <a href="encuesta-satisfaccion-paciente.html"
+                        class="w-full text-white text-center p-3 rounded text-sm hover:opacity-90"
+                        style="background-color: #459DDC;">Encuesta de satisfacción al paciente</a>
+                      <p class="text-black text-sm mt-2">Medición de la experiencia y satisfacción de pacientes en
+                        instituciones de salud privadas.</p>
+                    </div>
+                    <div class="flex flex-col">
+                      <a href="encuesta-compensaciones-beneficios.html"
+                        class="w-full text-white text-center p-3 rounded text-sm hover:opacity-90"
+                        style="background-color: #459DDC;">Encuesta de Compensaciones y Beneficios</a>
+                      <p class="text-black text-sm mt-2">Relevamiento de salarios, beneficios y estructura de
+                        compensaciones del sector salud.</p>
+                    </div>
+                    <div class="flex flex-col">
+                      <a href="#" class="w-full text-white text-center p-3 rounded text-sm hover:opacity-90"
+                        style="background-color: #459DDC;">Panorama Económico mensual</a>
+                      <p class="text-black text-sm mt-2">Informe mensual con las principales novedades económicas de
+                        Argentina y su impacto en salud.</p>
+                    </div>
+                    <div class="flex flex-col">
+                      <a href="#" class="w-full text-white text-center p-3 rounded text-sm hover:opacity-90"
+                        style="background-color: #459DDC;">Encuesta de Prestaciones</a>
+                      <p class="text-black text-sm mt-2">Relevamiento de prácticas médicas, módulos y valores de
+                        prestaciones del sector privado.</p>
+                    </div>
+                    <div class="flex flex-col">
+                      <a href="#" class="w-full text-white text-center p-3 rounded text-sm hover:opacity-90"
+                        style="background-color: #459DDC;">Informes de Coyuntura</a>
+                      <p class="text-black text-sm mt-2">Análisis de la situación actual del sector salud con datos
+                        económicos y tendencias del mercado.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs px-2 py-1 leading-tight" style="color: #459DDC;">
+              <span class="flex flex-col items-center text-center">
+                <span>Comisiones</span>
+                <span>de trabajo</span>
+              </span>
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Comisiones de trabajo</h4>
+                <div class="p-4 grid grid-cols-5 gap-2 text-center">
+                  <a href="https://comunicacion.adecra.org.ar/comision-de-administracion-y-gestion/"
+                    class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Administración y Gestión</a>
+                  <a href="asuntos-legales.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #8867ac;">Asuntos legales</a>
+                  <a href="clinicas-de-rehabilitacion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #333491;">Clínicas de Rehabilitación</a>
+                  <a href="comunicacion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #00979e;">Comunicación</a>
+                  <a href="directores-medicos.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #9c2a8c;">Directores Médicos</a>
+                  <a href="enfermeros-de-gestion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #e9187e;">Enfermeros de Gestión</a>
+                  <a href="medicina-nuclear.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #006738;">Medicina Nuclear</a>
+                  <a href="prestadores-pami.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #ef8031;">Prestadores PAMI</a>
+                  <a href="calidad-y-seguridad.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #c2272d;">Calidad y Seguridad</a>
+                  <a href="recursos-humanos.html" class="text-black p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #fce92b;">Recursos Humanos</a>
+                  <a href="salud-mental.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #91bd4a;">Salud Mental</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs px-2 py-1 leading-tight" style="color: #459DDC;">
+              <span class="flex flex-col items-center text-center">
+                <span>Capacitaciones</span>
+                <span>y congresos</span>
+              </span>
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Capacitaciones y congresos</h4>
+                <div class="py-4 grid grid-cols-4 gap-2">
+                  <div>
+                    <div class="flex flex-col p-4" style="background-color: #459DDC;">
+                      <p class="text-white text-md"><b>Capacitaciones</b></p>
+                      <a href="diplomatura-en-direccion-de-establecimientos-de-salud.html"
+                        class="text-white p-3 border-b border-white text-sm hover:opacity-90">Diplomatura
+                        en Dirección en Salud</a>
+                      <a href="curso-de-posgrado-gestion-de-jefaturas-en-areas-de-enfermeria.html"
+                        class="text-white p-3 border-b border-white text-sm hover:opacity-90">Curso
+                        de
+                        Posgrado Gestión de Jefaturas en Áreas de Enfermería</a>
+                      <a href="diplomatura-gestion-digital-en-instituciones-de-salud.html"
+                        class="text-white p-3 border-b border-white text-sm hover:opacity-90">Diplomatura Gestión
+                        Digital
+                        en Instituciones de Salud</a>
+                      <a href="curso-de-facturacion-para-los-prestadores-de-salud.html"
+                        class="text-white p-3 border-b border-white text-sm hover:opacity-90">Curso
+                        de
+                        Facturación para los Prestadores de Salud</a>
+                      <a href="curso-de-nivelacion-matematica-y-estadistica-para-gestion-de-enfermeria.html"
+                        class="text-white p-3 border-b border-white text-sm hover:opacity-90">Curso
+                        de
+                        Nivelación Matemática y Estadística para Gestión de Enfermería</a>
+                      <a href="especialidad-en-direccion-medica.html"
+                        class="text-white p-3 border-b border-white text-sm hover:opacity-90">Especialidad en Dirección
+                        Médica</a>
+                      <a href="gestion-del-capital-humano-en-instituciones-de-salud.html"
+                        class="text-white p-3 text-sm hover:opacity-90">Gestión
+                        del Capital humano en Instituciones de Salud</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex flex-col p-4" style="background-color: #459DDC;">
+                      <p class="text-white text-md"><b>Congresos</b></p>
+                      <a href="#" class="text-white p-3 border-b border-white text-sm hover:opacity-90">Congresos
+                        de Salud VII 2025</a>
+                      <div class="relative group servicios-dropdown">
+                        <button type="button" class="servicios-toggle text-white p-3 rounded text-sm w-full text-left">
+                          <span class="font-semibold">Congresos Anteriores</span>
+                          <i class="fas fa-chevron-right text-xs ml-2"></i>
+                        </button>
+                        <div
+                          class="servicios-menu hidden absolute left-0 top-full mt-2 w-64 bg-white shadow-lg rounded-lg transition-all duration-300 z-50">
+                          <a href="#"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso
+                            de Salud VI 2024</a>
+                          <a href="#"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso
+                            de Salud V 2023</a>
+                          <a href="#"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso
+                            de Salud IV 2022</a>
+                          <a href="#"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso
+                            de Salud III 2019</a>
+                          <a href="#"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso
+                            de Salud II 2018</a>
+                          <a href="#"
+                            class="text-left flex p-3 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso
+                            de Salud I 2016</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex flex-col p-4" style="background-color: #459DDC;">
+                      <p class="text-white text-md"><b>Jornadas</b></p>
+                      <a href="staff.html" class="text-white p-3 border-b border-white text-sm hover:opacity-90">XXIX
+                        Jornada de Enfermería 2025</a>
+                      <a href="staff.html"
+                        class="text-white p-3 border-b border-white text-sm hover:opacity-90">Jornadas
+                        de Enfermería anteriores</a>
+                      <a href="staff.html" class="text-white p-3 text-sm hover:opacity-90">Otras
+                        jornadas</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex flex-col p-4" style="background-color: #459DDC;">
+                      <a href="staff.html" class="text-white p-3 text-sm hover:opacity-90">Eventos Pasados</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs px-2 py-1 leading-tight" style="color: #459DDC;">
+              <span class="flex flex-col items-center text-center">
+                <span>Alianzas</span>
+                <span>estratégicas</span>
+              </span>
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Alianzas estratégicas</h4>
+                <div class="p-4 grid grid-cols-5 gap-2 text-center">
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="alianza-estrategica-para-la-salud.html">
+                      <img src="images/sponsors/alianza-estrategica.jpg" alt=""
+                        class="w-full full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="iecs.html">
+                      <img src="images/sponsors/iecs-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="lilas.html">
+                      <img src="images/sponsors/lilas-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="medox.html">
+                      <img src="images/sponsors/medox-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="sar.html">
+                      <img src="images/sponsors/sar-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="sadam.html">
+                      <img src="images/sponsors/sadam.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="aagos.html">
+                      <img src="images/sponsors/aagos.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="catm.html">
+                      <img src="images/sponsors/CATM.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="uas.html">
+                      <img src="images/sponsors/cropped-logo-UAS-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="epihc.html">
+                      <img src="images/sponsors/epihc-logo.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="idea.html">
+                      <img src="images/sponsors/idea.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="itaes.html">
+                      <img src="images/sponsors/logo.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="red.html">
+                      <img src="images/sponsors/Red-Logo-ESP.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="smiba.html">
+                      <img src="images/sponsors/smiba-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="uade.html">
+                      <img src="images/sponsors/uade-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                  <div class="flex items-center justify-center h-32 w-48">
+                    <a href="uca.html">
+                      <img src="images/sponsors/uca-1.jpg" alt=""
+                        class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100 transition-opacity">
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs px-2 py-1 leading-tight" style="color: #459DDC;">
+              <span class="flex flex-col items-center text-center">
+                <span>Normativas y</span>
+                <span>documentos</span>
+              </span>
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Nomenclador Material Radiactivo</h4>
+                <div class="p-4 grid grid-cols-5 gap-2 text-center">
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">CABA Y GBA</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Interior del país</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <a href="#" class="font-medium flex items-center text-xs px-2 py-1 leading-tight" style="color: #459DDC;">
+              Editorial
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </a>
+            <div
+              class="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="container m-auto py-24">
+                <h4 class="text-xl font-bold mb-4 px-4">Editorial</h4>
+                <div class="p-4 grid grid-cols-5 gap-2 text-center">
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Libros</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Ediciones Especiales</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Revista Adecra+Cedim</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Revista VEA para Enfermería</a>
+                  <a href="gestiones.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Anuario</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Manuales</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Cuadernillo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation (Accordion) -->
+        <div id="mobile-menu"
+          class="hidden xl:hidden absolute top-full left-0 w-full bg-white shadow-lg max-h-[80vh] overflow-y-auto">
+          <div class="container mx-auto px-4 py-4">
+
+            <!-- Institucional -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Institucional</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-1 gap-2 pl-4">
+                  <a href="adecra-cedim.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Adecra+Cedim</a>
+                  <a href="staff.html#comision-adecra" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Comisión Directiva</a>
+                  <a href="staff.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Staff</a>
+                  <a href="asociados.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Asociados</a>
+                  <a href="asocia-tu-institucion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Asociá a tu institución</a>
+
+                  <!-- Servicios Sub-accordion -->
+                  <div class="border-l-2 border-blue-300 pl-2">
+                    <button
+                      class="mobile-sub-accordion-toggle w-full text-white p-3 rounded text-sm flex justify-between items-center"
+                      style="background-color: #459DDC;">
+                      <span>Servicios</span>
+                      <i class="fas fa-chevron-right text-xs transition-transform"></i>
+                    </button>
+                    <div class="mobile-sub-accordion-content hidden mt-2 space-y-2">
+                      <a href="servicios.html#generales"
+                        class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Sector salud general</a>
+                      <a href="servicios-para-asociados.html"
+                        class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Exclusivos para asociados</a>
+                    </div>
+                  </div>
+
+                  <a href="gestiones.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Gestiones</a>
+                  <a href="prensa.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Prensa</a>
+                  <a href="rse.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">RSE</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Convenio Colectivo de Trabajo -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Convenio Colectivo de Trabajo</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-1 gap-2 pl-4">
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">108/75 FATSA</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">122/75 FATSA</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">619/11 AMAP</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">809/25 AMRA</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Investigaciones económicas -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Investigaciones económicas</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-1 gap-2 pl-4">
+                  <!-- Índice de costos -->
+                  <div class="p-3 rounded" style="background-color: #459DDC;">
+                    <p class="text-white text-md font-bold mb-2">Índice de costos</p>
+                    <div class="space-y-2">
+                      <a href="staff.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Índice de costos
+                        para la atención médica</a>
+                      <a href="staff.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Índice de costos
+                        individual</a>
+
+                      <!-- Informes económicos Sub-accordion -->
+                      <div class="border-l-2 border-white pl-2">
+                        <button
+                          class="mobile-sub-accordion-toggle w-full text-white p-2 text-sm flex justify-between items-center">
+                          <span>Informes económicos - pandemia Covid-19</span>
+                          <i class="fas fa-chevron-right text-xs transition-transform"></i>
+                        </button>
+                        <div class="mobile-sub-accordion-content hidden mt-2 space-y-2 bg-white rounded p-2">
+                          <a href="servicios.html#generales"
+                            class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Índice de Costos
+                            Covid-19</a>
+                          <a href="servicios.html#asociados"
+                            class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Informes Medicamentos
+                            UTI</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Estudios Económicos Anuales</a>
+                  <a href="encuesta-satisfaccion-paciente.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Encuesta de satisfacción al paciente</a>
+                  <a href="encuesta-compensaciones-beneficios.html"
+                    class="text-white p-3 rounded text-sm hover:opacity-90" style="background-color: #459DDC;">Encuesta
+                    de Compensaciones y Beneficios</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Panorama Económico mensual</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Encuesta de Prestaciones</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Informes de Coyuntura</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comisiones de trabajo -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Comisiones de trabajo</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-1 gap-2 pl-4">
+                  <a href="https://comunicacion.adecra.org.ar/comision-de-administracion-y-gestion/"
+                    class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Administración y Gestión</a>
+                  <a href="asuntos-legales.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #8867ac;">Asuntos legales</a>
+                  <a href="clinicas-de-rehabilitacion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #333491;">Clínicas de Rehabilitación</a>
+                  <a href="comunicacion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #00979e;">Comunicación</a>
+                  <a href="directores-medicos.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #9c2a8c;">Directores Médicos</a>
+                  <a href="enfermeros-de-gestion.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #e9187e;">Enfermeros de Gestión</a>
+                  <a href="medicina-nuclear.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #006738;">Medicina Nuclear</a>
+                  <a href="prestadores-pami.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #ef8031;">Prestadores PAMI</a>
+                  <a href="calidad-y-seguridad.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #c2272d;">Calidad y Seguridad</a>
+                  <a href="recursos-humanos.html" class="text-black p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #fce92b;">Recursos Humanos</a>
+                  <a href="salud-mental.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #91bd4a;">Salud Mental</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Capacitaciones y congresos -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Capacitaciones y congresos</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-1 gap-2 pl-4">
+                  <!-- Capacitaciones -->
+                  <div class="p-3 rounded" style="background-color: #459DDC;">
+                    <p class="text-white text-md font-bold mb-2">Capacitaciones</p>
+                    <div class="space-y-2">
+                      <a href="diplomatura-en-direccion-de-establecimientos-de-salud.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Diplomatura en
+                        Dirección en Salud</a>
+                      <a href="curso-de-posgrado-gestion-de-jefaturas-en-areas-de-enfermeria.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Curso de Posgrado
+                        Gestión de Jefaturas en Áreas de Enfermería</a>
+                      <a href="diplomatura-gestion-digital-en-instituciones-de-salud.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Diplomatura Gestión
+                        Digital en Instituciones de Salud</a>
+                      <a href="curso-de-facturacion-para-los-prestadores-de-salud.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Curso de Facturación
+                        para los Prestadores de Salud</a>
+                      <a href="curso-de-nivelacion-matematica-y-estadistica-para-gestion-de-enfermeria.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Curso de Nivelación
+                        Matemática y Estadística para Gestión de Enfermería</a>
+                      <a href="especialidad-en-direccion-medica.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Especialidad en
+                        Dirección Médica</a>
+                      <a href="gestion-del-capital-humano-en-instituciones-de-salud.html"
+                        class="block text-white p-2 text-sm hover:opacity-90">Gestión del Capital humano en
+                        Instituciones de Salud</a>
+                    </div>
+                  </div>
+
+                  <!-- Congresos -->
+                  <div class="p-3 rounded" style="background-color: #459DDC;">
+                    <p class="text-white text-md font-bold mb-2">Congresos</p>
+                    <div class="space-y-2">
+                      <a href="#" class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Congresos
+                        de Salud VII 2025</a>
+
+                      <!-- Congresos Anteriores Sub-accordion -->
+                      <div class="border-l-2 border-white pl-2">
+                        <button
+                          class="mobile-sub-accordion-toggle w-full text-white p-2 text-sm flex justify-between items-center">
+                          <span>Congresos Anteriores</span>
+                          <i class="fas fa-chevron-right text-xs transition-transform"></i>
+                        </button>
+                        <div class="mobile-sub-accordion-content hidden mt-2 space-y-2 bg-white rounded p-2">
+                          <a href="#" class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso de
+                            Salud VI 2024</a>
+                          <a href="#" class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso de
+                            Salud V 2023</a>
+                          <a href="#" class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso de
+                            Salud IV 2022</a>
+                          <a href="#" class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso de
+                            Salud III 2019</a>
+                          <a href="#" class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso de
+                            Salud II 2018</a>
+                          <a href="#" class="block p-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Congreso de
+                            Salud I 2016</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Jornadas -->
+                  <div class="p-3 rounded" style="background-color: #459DDC;">
+                    <p class="text-white text-md font-bold mb-2">Jornadas</p>
+                    <div class="space-y-2">
+                      <a href="staff.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">XXIX Jornada de
+                        Enfermería 2025</a>
+                      <a href="staff.html"
+                        class="block text-white p-2 border-b border-white text-sm hover:opacity-90">Jornadas de
+                        Enfermería anteriores</a>
+                      <a href="staff.html" class="block text-white p-2 text-sm hover:opacity-90">Otras jornadas</a>
+                    </div>
+                  </div>
+
+                  <a href="staff.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Eventos Pasados</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alianzas estratégicas -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Alianzas estratégicas</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-2 gap-3 pl-4">
+                  <a href="alianza-estrategica-para-la-salud.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/alianza-estrategica.jpg" alt="Alianza Estratégica"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="iecs.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/iecs-1.jpg" alt="IECS"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="lilas.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/lilas-1.jpg" alt="Lilas"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="medox.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/medox-1.jpg" alt="Medox"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="sar.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/sar-1.jpg" alt="SAR"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="sadam.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/sadam.jpg" alt="SADAM"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="aagos.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/aagos.jpg" alt="AAGOS"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="catm.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/CATM.jpg" alt="CATM"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="uas.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/cropped-logo-UAS-1.jpg" alt="UAS"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="epihc.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/epihc-logo.jpg" alt="EPIHC"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="idea.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/idea.jpg" alt="IDEA"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="itaes.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/logo.jpg" alt="ITAES"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="red.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/Red-Logo-ESP.jpg" alt="RED"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="smiba.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/smiba-1.jpg" alt="SMIBA"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="uade.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/uade-1.jpg" alt="UADE"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                  <a href="uca.html" class="flex items-center justify-center h-24">
+                    <img src="images/sponsors/uca-1.jpg" alt="UCA"
+                      class="max-w-full max-h-full object-contain opacity-70 hover:opacity-100">
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Normativas y documentos -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Normativas y documentos</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-1 gap-2 pl-4">
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">CABA Y GBA</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Interior del país</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial -->
+            <div class="border-b border-gray-200">
+              <button
+                class="mobile-accordion-toggle w-full flex justify-between items-center py-3 text-left font-medium"
+                style="color: #459DDC;">
+                <span>Editorial</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+              <div class="mobile-accordion-content hidden pb-3">
+                <div class="grid grid-cols-1 gap-2 pl-4">
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Libros</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Ediciones Especiales</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Revista Adecra+Cedim</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Revista VEA para Enfermería</a>
+                  <a href="gestiones.html" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Anuario</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Manuales</a>
+                  <a href="#" class="text-white p-3 rounded text-sm hover:opacity-90"
+                    style="background-color: #459DDC;">Cuadernillo</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+</header>

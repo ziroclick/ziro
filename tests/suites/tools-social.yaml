@@ -1,0 +1,66 @@
+# ZIRO Social Publishing Tests
+# Tests for Social Publishing tool
+
+suite: ZIRO Social Publishing
+description: "Tests for Social Publishing tool"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  - id: social_page_loads
+    name: "Social publishing page loads"
+    steps:
+      - goto: /tools/social
+      - wait: 'h1'
+    expect:
+      - url_contains: /tools/social
+      - visible: 'h1'
+
+  - id: social_has_platforms
+    name: "Platform connection options exist"
+    steps:
+      - goto: /tools/social
+      - wait: 1500
+    expect:
+      - visible: 'text=Twitter, text=X, text=Facebook, text=LinkedIn, text=Instagram, .platform-card'
+
+  - id: social_has_compose
+    name: "Post compose area exists"
+    steps:
+      - goto: /tools/social
+    expect:
+      - visible: 'textarea, [data-testid="compose"], .post-editor, [contenteditable]'
+
+  - id: social_has_preview
+    name: "Platform preview exists"
+    steps:
+      - goto: /tools/social
+    expect:
+      - visible: '.preview, [data-testid="preview"], .platform-preview'
+
+  - id: social_has_schedule
+    name: "Schedule options exist"
+    steps:
+      - goto: /tools/social
+    expect:
+      - visible: 'button:has-text("Schedule"), input[type="datetime-local"], .schedule-options'
+
+  - id: social_has_history
+    name: "Can access history"
+    steps:
+      - goto: /tools/social
+    expect:
+      - visible: 'a[href*="history"], button:has-text("History"), [data-testid="history"]'
+
+  - id: social_has_analytics
+    name: "Analytics tab exists"
+    steps:
+      - goto: /tools/social
+    expect:
+      - visible: 'a[href*="analytics"], button:has-text("Analytics")'

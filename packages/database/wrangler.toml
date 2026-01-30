@@ -1,0 +1,9 @@
+name = "ziro-database"
+compatibility_date = "2024-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ziro-db-local"
+database_id = "2464871f-7972-4c35-807a-964892d45afe"
+migrations_dir = "./migrations"
+preview_database_id = "DB"

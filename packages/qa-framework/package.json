@@ -1,0 +1,42 @@
+{
+    "name": "@ziro/qa-framework",
+    "version": "1.0.0",
+    "description": "Parametric E2E testing framework with video recording and auto-documentation",
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "bin": {
+        "qa": "dist/cli/index.js"
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "@playwright/test": "^1.40.0",
+        "commander": "^11.1.0",
+        "yaml": "^2.3.4",
+        "chalk": "^5.3.0",
+        "ora": "^8.0.1",
+        "glob": "^10.3.10"
+    },
+    "devDependencies": {
+        "@types/node": "^20.11.0",
+        "typescript": "^5.3.3",
+        "vitest": "^1.2.1"
+    },
+    "files": [
+        "dist",
+        "templates"
+    ],
+    "keywords": [
+        "e2e",
+        "testing",
+        "playwright",
+        "documentation",
+        "video-recording"
+    ],
+    "license": "MIT"
+}

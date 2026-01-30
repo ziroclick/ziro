@@ -1,0 +1,17 @@
+# Social Media API Keys for ZIRO Social Publishing
+# Copy this to .dev.vars and fill in your credentials
+
+# Twitter / X
+# Get credentials at: https://developer.twitter.com/en/portal/projects-and-apps
+TWITTER_CLIENT_ID=your_twitter_client_id
+TWITTER_CLIENT_SECRET=your_twitter_client_secret
+
+# LinkedIn
+# Get credentials at: https://www.linkedin.com/developers/apps
+LINKEDIN_CLIENT_ID=your_linkedin_client_id
+LINKEDIN_CLIENT_SECRET=your_linkedin_client_secret
+
+# Bluesky (optional - uses app password, not OAuth)
+# Create app password at: https://bsky.app/settings/app-passwords
+BLUESKY_HANDLE=your.handle.bsky.social
+BLUESKY_APP_PASSWORD=your_app_password

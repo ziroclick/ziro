@@ -1,0 +1,73 @@
+# CRUD Template
+# Use this template for any entity CRUD testing
+# Replace {{entity}}, {{entity_plural}}, {{create_url}}, etc. with actual values
+
+suite: "CRUD {{entity_plural}}"
+description: "Full CRUD tests for {{entity_plural}} management"
+
+config:
+  auth: true
+  video: true
+  screenshots: true
+
+tests:
+  # ========================================
+  # LIST / READ
+  # ========================================
+  - id: list_{{entity}}_page_loads
+    name: "{{entity_plural}} list page loads"
+    steps:
+      - goto: /{{entity_plural}}
+      - wait: 'h1'
+    expect:
+      - visible: 'h1'
+      - visible: 'table, [role="list"], .grid'
+
+  - id: list_{{entity}}_has_search
+    name: "{{entity_plural}} list has search"
+    steps:
+      - goto: /{{entity_plural}}
+    expect:
+      - visible: '[placeholder*="search" i], [type="search"]'
+
+  - id: list_{{entity}}_has_filters
+    name: "{{entity_plural}} list has filters"
+    steps:
+      - goto: /{{entity_plural}}
+    expect:
+      - visible: 'button:has-text("All"), select, [role="tablist"]'
+
+  # ========================================
+  # CREATE
+  # ========================================
+  - id: create_{{entity}}_page_loads
+    name: "Create {{entity}} page loads"
+    steps:
+      - goto: /{{entity_plural}}/new
+      - wait: 'form, [role="form"], input'
+    expect:
+      - visible: 'input, textarea'
+      - visible: 'button:has-text("Save"), button:has-text("Create"), button[type="submit"]'
+
+  - id: create_{{entity}}_submit
+    name: "Create {{entity}} successfully"
+    steps:
+      - goto: /{{entity_plural}}/new
+      - fill:
+          selector: 'input[name="title"], input[name="name"], input:first-of-type'
+          value: "Test {{entity}} {{timestamp}}"
+      - click: 'button:has-text("Save"), button:has-text("Create"), button[type="submit"]'
+      - wait: 2000
+    expect:
+      - url_contains: /{{entity_plural}}
+
+  # ========================================
+  # NAVIGATION
+  # ========================================
+  - id: new_{{entity}}_button
+    name: "New {{entity}} button works"
+    steps:
+      - goto: /{{entity_plural}}
+      - click: 'a:has-text("New"), button:has-text("New"), a:has-text("Add")'
+    expect:
+      - url_contains: /new

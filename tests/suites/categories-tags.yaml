@@ -1,0 +1,94 @@
+# ZIRO Categories & Tags CRUD Tests
+# Complete CRUD testing for taxonomies
+
+suite: ZIRO Categories & Tags
+description: "CRUD tests for Categories and Tags"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  # CATEGORIES
+  - id: categories_list_loads
+    name: "Categories list loads"
+    steps:
+      - goto: /categories
+      - wait: 'h1'
+    expect:
+      - url_contains: /categories
+      - visible: 'h1:has-text("Categories")'
+      - visible: 'table'
+
+  - id: categories_has_add
+    name: "Add category button exists"
+    steps:
+      - goto: /categories
+    expect:
+      - visible: 'button:has-text("Add"), button:has-text("New"), a[href*="new"]'
+
+  - id: categories_can_create
+    name: "Can create category"
+    steps:
+      - goto: /categories
+      - click: 'button:has-text("Add"), button:has-text("New")'
+      - wait: 500
+      - fill:
+          selector: 'input[name="name"], input[placeholder*="Name" i]'
+          value: "Test Category {{timestamp}}"
+      - click: 'button:has-text("Save"), button[type="submit"]'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"], .toast'
+
+  - id: categories_row_count
+    name: "Categories table shows rows"
+    steps:
+      - goto: /categories
+      - wait: 1000
+    expect:
+      - visible: 'table tbody tr'
+
+  # TAGS
+  - id: tags_list_loads
+    name: "Tags list loads"
+    steps:
+      - goto: /tags
+      - wait: 'h1'
+    expect:
+      - url_contains: /tags
+      - visible: 'h1:has-text("Tags")'
+      - visible: 'table'
+
+  - id: tags_has_add
+    name: "Add tag button exists"
+    steps:
+      - goto: /tags
+    expect:
+      - visible: 'button:has-text("Add"), button:has-text("New")'
+
+  - id: tags_can_create
+    name: "Can create tag"
+    steps:
+      - goto: /tags
+      - click: 'button:has-text("Add"), button:has-text("New")'
+      - wait: 500
+      - fill:
+          selector: 'input[name="name"], input[placeholder*="Name" i]'
+          value: "test-tag-{{timestamp}}"
+      - click: 'button:has-text("Save"), button[type="submit"]'
+      - wait: 2000
+    expect:
+      - visible: '[role="alert"], .toast'
+
+  - id: tags_row_count
+    name: "Tags table shows rows"
+    steps:
+      - goto: /tags
+      - wait: 1000
+    expect:
+      - visible: 'table tbody tr'

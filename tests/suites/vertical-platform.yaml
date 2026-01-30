@@ -1,0 +1,29 @@
+# ZIRO Vertical Test: Platform
+# Focus: Super Admin / SaaS Control Plane
+
+suite: Vertical - Platform
+description: "End-to-end vertical testing for Platform Admin (Super Admin)"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+
+tests:
+  - id: platform_dashboard_access
+    name: "Super Admin: Dashboard Access"
+    steps:
+      - goto: /platform
+      - wait: 1000
+    expect:
+      - visible: 'h1:has-text("Platform Admin")'
+      - visible: '.stats-grid'
+
+  - id: platform_org_list
+    name: "Super Admin: Organizations List"
+    steps:
+      - goto: /platform
+      - wait: 500
+    expect:
+      - visible: 'th:has-text("Organization")'
+      - visible: 'table tbody tr'

@@ -1,0 +1,38 @@
+import { test as setup, expect } from '@playwright/test';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Setup auth states for different user roles
+// NOTE: Only admin exists in local database
+const users = [
+    { email: 'admin@ziro.local', password: 'admin123', filename: 'admin.json' }
+];
+
+for (const user of users) {
+    setup(`authenticate as ${user.filename.replace('.json', '')}`, async ({ page }) => {
+        const authFile = path.join(__dirname, '.auth', user.filename);
+
+        // Go to login page
+        await page.goto('/login');
+        await page.waitForLoadState('networkidle');
+
+        // Fill login credentials - use input IDs
+        await page.locator('#email').fill(user.email);
+        await page.locator('#password').fill(user.password);
+
+        // Click sign in button
+        await page.getByRole('button', { name: /sign in/i }).click();
+
+        // Wait for successful redirect to dashboard
+        await expect(page).toHaveURL('/', { timeout: 15000 });
+
+        // Verify we're logged in
+        await expect(page.locator('body')).toBeVisible();
+
+        // Save authentication state
+        await page.context().storageState({ path: authFile });
+        console.log(`✅ Auth state created: ${authFile}`);
+    });
+}

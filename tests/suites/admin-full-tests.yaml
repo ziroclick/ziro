@@ -1,0 +1,55 @@
+# ZIRO Admin Role Full Tests
+# Admin user testing with beforeAll authentication
+# Best Practice: Login once, reuse auth state
+
+suite: ZIRO Admin Full Tests
+description: "Admin functionality with shared login"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+tests:
+  - id: admin_dashboard_access
+    name: "Admin can access dashboard"
+    steps:
+      - goto: /
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Dashboard")'
+      - visible: 'nav'
+
+  - id: admin_posts_access
+    name: "Admin can access posts section"
+    steps:
+      - goto: /posts
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Posts")'
+      - visible: 'a:has-text("New Post")'
+
+  - id: admin_pages_access
+    name: "Admin can access pages section"
+    steps:
+      - goto: /pages
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Pages")'
+
+  - id: admin_settings_access
+    name: "Admin can access settings"
+    steps:
+      - goto: /settings
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Settings")'
+
+  - id: admin_users_access
+    name: "Admin can access users section"
+    steps:
+      - goto: /users
+      - wait: 'h1'
+    expect:
+      - visible: 'h1:has-text("Users")'

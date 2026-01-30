@@ -1,0 +1,49 @@
+{
+  "name": "@ziro/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --host --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "lint": "eslint .",
+    "deploy": "wrangler pages deploy .svelte-kit/cloudflare"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.12.1",
+    "@tiptap/extension-image": "^3.12.1",
+    "@tiptap/extension-link": "^3.12.1",
+    "@tiptap/extension-placeholder": "^3.12.1",
+    "@tiptap/extension-text-align": "^3.12.1",
+    "@tiptap/extension-underline": "^3.12.1",
+    "@tiptap/pm": "^3.12.1",
+    "@tiptap/starter-kit": "^3.12.1",
+    "@ziro/types": "file:../../packages/types",
+    "bits-ui": "^0.21.0",
+    "clsx": "^2.1.0",
+    "lucide-svelte": "^0.344.0",
+    "svelte-dnd-action": "^0.9.68",
+    "svelte-i18n": "^4.0.1",
+    "svelte-sonner": "^0.3.0",
+    "tailwind-merge": "^2.2.1",
+    "tailwind-variants": "^0.2.0"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-cloudflare": "^4.1.0",
+    "@sveltejs/kit": "^2.5.0",
+    "@sveltejs/vite-plugin-svelte": "^3.0.0",
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/typography": "^0.5.10",
+    "@types/node": "^20.11.0",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "svelte": "^4.2.0",
+    "svelte-check": "^3.6.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.0"
+  }
+}

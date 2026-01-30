@@ -1,0 +1,37 @@
+{
+  "name": "@ziro/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./migrations": {
+      "types": "./dist/migrations/index.d.ts",
+      "import": "./dist/migrations/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "generate": "echo 'Generate migrations'",
+    "migrate": "wrangler d1 migrations apply ziro-db --local",
+    "migrate:prod": "wrangler d1 migrations apply ziro-db",
+    "seed:bike-shop": "pnpm exec tsx src/seed-bike-shop-sql-gen.ts > seed-bike-shop.sql && cd ../api && wrangler d1 execute ziro-db --local --file=../database/seed-bike-shop.sql",
+    "seed:ziro": "pnpm exec tsx src/seed-ziro-sql-gen.ts > seed-ziro.sql && cd ../api && wrangler d1 execute ziro-db --local --file=../database/seed-ziro.sql"
+  },
+  "dependencies": {
+    "@ziro/types": "file:../types"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240117.0",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.25.0"
+  }
+}

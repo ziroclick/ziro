@@ -1,0 +1,67 @@
+# ziro.click Production Configuration
+# Copy to wrangler.toml and fill in your IDs
+
+name = "ziro-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ===========================================
+# STEP 1: Create D1 Database
+# wrangler d1 create ziro-db
+# Copy the database_id below
+# ===========================================
+[[d1_databases]]
+binding = "DB"
+database_name = "ziro-db"
+database_id = "YOUR_D1_DATABASE_ID_HERE"
+migrations_dir = "../database/migrations"
+
+# ===========================================
+# STEP 2: Create KV Namespace
+# wrangler kv:namespace create CACHE
+# Copy the id below
+# ===========================================
+[[kv_namespaces]]
+binding = "KV"
+id = "YOUR_KV_NAMESPACE_ID_HERE"
+
+# ===========================================
+# STEP 3: Create R2 Bucket
+# wrangler r2 bucket create ziro-media
+# ===========================================
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "ziro-media"
+
+# ===========================================
+# STEP 4: Environment Variables
+# ===========================================
+[vars]
+ENVIRONMENT = "production"
+APP_URL = "https://ziro.click"
+
+# ===========================================
+# STEP 5: Secrets (run these commands)
+# wrangler secret put JWT_SECRET
+# wrangler secret put STRIPE_SECRET_KEY (optional)
+# wrangler secret put STRIPE_WEBHOOK_SECRET (optional)
+# ===========================================
+
+# Development settings
+[dev]
+port = 8787
+local_protocol = "http"
+
+# ===========================================
+# Routes (configure after deploy)
+# ===========================================
+# routes = [
+#   { pattern = "api.ziro.click/*", zone_name = "ziro.click" }
+# ]
+
+# ===========================================
+# Custom Domain (configure after DNS)
+# ===========================================
+# [env.production]
+# route = "api.ziro.click/*"

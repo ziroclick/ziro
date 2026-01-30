@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --primary-cyan: #009fe3;
+  --primary-cyan-hover: #007eb0;
+  --primary-cyan-light: #e6f7ff;
+  --gray-dark: #374151;
+  --gray-medium: #6b7280;
+  --gray-light: #f3f4f6;
+}
+
+@layer utilities {
+  .bg-primary-cyan {
+    background-color: var(--primary-cyan);
+  }
+  .text-primary-cyan {
+    color: var(--primary-cyan);
+  }
+  .border-primary-cyan {
+    border-color: var(--primary-cyan);
+  }
+  .hover\:bg-primary-cyan-hover:hover {
+    background-color: var(--primary-cyan-hover);
+  }
+  .btn-cyan {
+    color: #fff;
+    border-radius: 50px;
+    background-color: var(--primary-cyan);
+    border: 2px solid var(--primary-cyan);
+    transition: all 0.3s ease;
+    &:hover {
+      background-color: #fff;
+      color: var(--primary-cyan);
+    }
+  }
+  .btn-cyan-secondary {
+    color: var(--primary-cyan);
+    border-radius: 50px;
+    background-color: #fff;
+    border: 2px solid var(--primary-cyan);
+    transition: all 0.3s ease;
+    &:hover {
+      background-color: var(--primary-cyan);
+      color: #fff;
+    }
+  }
+  .border-left-cyan {
+    border-left: 10px solid var(--primary-cyan);
+  }
+}
+
+@layer base {
+  body {
+    font-family: "Montserrat", sans-serif;
+  }
+}

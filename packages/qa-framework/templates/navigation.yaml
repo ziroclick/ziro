@@ -1,0 +1,79 @@
+# Navigation Template
+# Tests for sidebar, menu, and general navigation
+
+suite: Navigation
+description: "Navigation and UI structure tests"
+
+config:
+  auth: true
+  video: true
+
+tests:
+  # ========================================
+  # SIDEBAR
+  # ========================================
+  - id: sidebar_visible
+    name: "Sidebar navigation is visible"
+    steps:
+      - goto: /
+      - wait: 'nav'
+    expect:
+      - visible: 'nav, [role="navigation"]'
+
+  - id: sidebar_has_main_links
+    name: "Sidebar has main navigation links"
+    steps:
+      - goto: /
+    expect:
+      - visible: 'a:has-text("Dashboard"), a:has-text("Home")'
+      - visible: 'a:has-text("Posts"), a:has-text("Content")'
+      - visible: 'a:has-text("Settings")'
+
+  - id: sidebar_navigation_works
+    name: "Sidebar links navigate correctly"
+    steps:
+      - goto: /
+      - click: 'a:has-text("Posts")'
+      - wait: 1000
+    expect:
+      - url_contains: /posts
+
+  # ========================================
+  # HEADER
+  # ========================================
+  - id: header_has_user_menu
+    name: "Header has user menu"
+    steps:
+      - goto: /
+    expect:
+      - visible: '[aria-label="User menu"], .user-menu, .avatar'
+
+  - id: header_has_logo
+    name: "Header has logo or brand"
+    steps:
+      - goto: /
+    expect:
+      - visible: '.logo, [alt="logo"], h1'
+
+  # ========================================
+  # MOBILE RESPONSIVE
+  # ========================================
+  - id: mobile_menu_toggle
+    name: "Mobile menu toggle works"
+    description: "Only applicable on mobile viewport"
+    steps:
+      - goto: /
+      - click: 'button[aria-label="Menu"], .hamburger, [data-testid="menu-toggle"]'
+      - wait: 500
+    expect:
+      - visible: 'nav, [role="navigation"]'
+
+  # ========================================
+  # BREADCRUMBS
+  # ========================================
+  - id: breadcrumbs_on_subpages
+    name: "Breadcrumbs appear on subpages"
+    steps:
+      - goto: /posts/new
+    expect:
+      - visible: '.breadcrumb, nav[aria-label="Breadcrumb"], a:has-text("Posts")'

@@ -1,0 +1,48 @@
+suite: ZIRO Properties Management
+description: "Verify that an owner can add, edit, and view properties"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+tests:
+  - id: properties_navigate_new
+    name: "Navigate to new property page"
+    steps:
+      - goto: /properties
+      - click: 'a:has-text("New Property")'
+    expect:
+      - url_contains: /properties/new
+      - visible: 'h1:has-text("New Property")'
+
+  - id: properties_create_basic
+    name: "Create a new property"
+    steps:
+      - goto: /properties/new
+      - fill: 
+          selector: 'input[placeholder*="Modern Villa"]'
+          value: "Luxury Villa in Ibiza"
+      - fill:
+          selector: 'textarea[placeholder*="Brief description"]'
+          value: "Amazing sea view villa with 5 bedrooms."
+      - fill:
+          selector: 'input[type="number"][placeholder="0.00"]'
+          value: "1500000"
+      - fill:
+          selector: 'input[placeholder*="Madrid"]'
+          value: "Ibiza, Spain"
+      - click: 'button:has-text("Save")'
+      - wait: 2000
+    expect:
+      - visible: 'text=Property created'
+      - url_contains: /properties
+
+  - id: properties_list_verify
+    name: "Verify property in list"
+    steps:
+      - goto: /properties
+      - wait: 1000
+    expect:
+      - visible: '.card'

@@ -1,0 +1,18 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:3000",
+      "localStorage": [
+        {
+          "name": "accessToken",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLXRlc3QtYWRtaW4iLCJlbWFpbCI6InRlc3RAemlyby5sb2NhbCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NjIwODM4MywiZXhwIjoxNzY2MzgxMTgzfQ.cCKdul7UxYlU3lTuROBgD-YUKrhUpz_NgTc7W60bctU"
+        },
+        {
+          "name": "refreshToken",
+          "value": "96bc029e-fea6-488f-aed9-5674673a48d1"
+        }
+      ]
+    }
+  ]
+}

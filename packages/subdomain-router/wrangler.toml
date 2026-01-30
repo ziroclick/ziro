@@ -1,0 +1,16 @@
+name = "ziro-subdomain-router"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# Routes for wildcard subdomains
+# Note: Specific subdomains (www, admin, api) are handled by other services
+# This worker catches all other *.ziro.click subdomains
+[env.production]
+routes = [
+  { pattern = "*.ziro.click/*", zone_name = "ziro.click" }
+]
+
+# Exclude reserved subdomains (handled by Pages/Workers directly)
+# www.ziro.click -> ziro-web Pages
+# admin.ziro.click -> ziro-admin Pages  
+# api.ziro.click -> ziro-api Worker

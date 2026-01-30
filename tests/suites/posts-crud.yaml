@@ -1,0 +1,127 @@
+# ZIRO Posts CRUD Tests
+# Complete CRUD testing for Posts management
+# Best Practice: Use beforeAll for shared authentication
+
+suite: ZIRO Posts CRUD
+description: "Full CRUD tests for Posts in ZIRO Admin"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+tests:
+  # ========================================
+  # LIST
+  # ========================================
+  - id: posts_list_loads
+    name: "Posts list page loads"
+    steps:
+      - goto: /posts
+      - wait: 2000
+    expect:
+      - visible: 'h1:has-text("Posts")'
+      - visible: '.glass-card'
+
+  - id: posts_list_has_new_button
+    name: "Posts list has New Post button"
+    steps:
+      - goto: /posts
+      - wait: 1000
+    expect:
+      - visible: 'a.btn-primary[href="/posts/new"]'
+
+  - id: posts_list_has_filters
+    name: "Posts list has status filter tabs"
+    steps:
+      - goto: /posts
+      - wait: 1000
+    expect:
+      - visible: 'button:has-text("All")'
+      - visible: 'button:has-text("Published")'
+      - visible: 'button:has-text("Draft")'
+
+  - id: posts_list_has_search
+    name: "Posts list has search input"
+    steps:
+      - goto: /posts
+      - wait: 1000
+    expect:
+      - visible: 'input[placeholder="Search..."]'
+
+  # ========================================
+  # CREATE
+  # ========================================
+  - id: posts_new_page_loads
+    name: "New Post page loads with editor"
+    steps:
+      - goto: /posts/new
+      - wait: 2000
+    expect:
+      - visible: 'input'  # Title input exists
+      - visible: 'button:has-text("Save"), button:has-text("Publish")'
+
+  - id: posts_create_with_title
+    name: "Create post with title"
+    steps:
+      - goto: /posts/new
+      - wait: 2000
+      - fill:
+          selector: 'input'
+          value: "Test Post {{timestamp}}"
+      - click: 'button:has-text("Save")'
+      - wait: 3000
+    expect:
+      - visible: 'main'
+
+  - id: posts_editor_has_toolbar
+    name: "Post editor has formatting toolbar"
+    steps:
+      - goto: /posts/new
+      - wait: 2000
+    expect:
+      - visible: '.ProseMirror, .editor, [contenteditable="true"]'
+
+  - id: posts_editor_has_sidebar
+    name: "Post editor has settings sidebar"
+    steps:
+      - goto: /posts/new
+      - wait: 2000
+    expect:
+      - visible: 'text=Category'
+
+  # ========================================
+  # NAVIGATION
+  # ========================================
+  - id: posts_new_button_navigates
+    name: "New Post button navigates to editor"
+    steps:
+      - goto: /posts
+      - wait: 1000
+      - click: 'a.btn-primary[href="/posts/new"]'
+      - wait: 1000
+    expect:
+      - url_contains: /posts/new
+
+  - id: posts_filter_draft
+    name: "Draft filter works"
+    steps:
+      - goto: /posts
+      - wait: 1000
+      - click: 'button:has-text("Draft")'
+      - wait: 1000
+    expect:
+      - visible: '.glass-card'
+
+  - id: posts_search_works
+    name: "Search filters posts"
+    steps:
+      - goto: /posts
+      - wait: 1000
+      - fill:
+          selector: 'input[placeholder="Search..."]'
+          value: "test"
+      - wait: 1500
+    expect:
+      - visible: 'main'

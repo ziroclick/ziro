@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.output/
+.svelte-kit/
+build/
+
+# Environment files (NEVER commit these)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.local
+
+# Cloudflare
+.wrangler/
+.mf/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+reports/logs/*
+*.log
+npm-debug.log*
+
+# Test
+coverage/
+.nyc_output/
+reports/
+
+# Temp
+tmp/
+temp/
+*.tmp
+
+# Package lock files (use pnpm-lock.yaml only)
+package-lock.json
+yarn.lock
+
+# Credentials
+credentials.md
+

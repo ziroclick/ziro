@@ -1,0 +1,41 @@
+{
+    "en": {
+        "common": {
+            "save": "Save",
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "edit": "Edit",
+            "create": "Create",
+            "search": "Search",
+            "filters": "Filters",
+            "actions": "Actions",
+            "loading": "Loading...",
+            "error": "Error",
+            "success": "Success"
+        },
+        "nav": {
+            "dashboard": "Dashboard",
+            "posts": "Posts",
+            "pages": "Pages",
+            "events": "Events",
+            "catalog": "Catalog",
+            "media": "Media",
+            "settings": "Settings",
+            "tools": "Tools"
+        },
+        "posts": {
+            "title": "Posts",
+            "new": "New Post",
+            "edit": "Edit Post",
+            "publish": "Publish",
+            "draft": "Draft",
+            "scheduled": "Scheduled"
+        },
+        "settings": {
+            "general": "General",
+            "languages": "Languages",
+            "integrations": "Integrations",
+            "seo": "SEO"
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "platforms": [
+        "android"
+    ],
+    "android": {
+        "package": "com.ziro.mobile.accessibility",
+        "modules": [
+            "com.ziro.mobile.accessibility.ZiroAccessibilityModule"
+        ]
+    }
+}

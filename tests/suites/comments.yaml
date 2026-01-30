@@ -1,0 +1,59 @@
+# ZIRO Comments Management Tests
+# Tests for Comments moderation
+
+suite: ZIRO Comments
+description: "Tests for Comments moderation"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  - id: comments_list_loads
+    name: "Comments list loads"
+    steps:
+      - goto: /comments
+      - wait: 'h1'
+    expect:
+      - url_contains: /comments
+      - visible: 'h1:has-text("Comments")'
+
+  - id: comments_has_filters
+    name: "Status filters exist"
+    steps:
+      - goto: /comments
+    expect:
+      - visible: 'button:has-text("All"), select, [data-testid="status-filter"]'
+
+  - id: comments_has_pending
+    name: "Pending filter exists"
+    steps:
+      - goto: /comments
+    expect:
+      - visible: 'button:has-text("Pending")'
+
+  - id: comments_has_approved
+    name: "Approved filter exists"
+    steps:
+      - goto: /comments
+    expect:
+      - visible: 'button:has-text("Approved")'
+
+  - id: comments_shows_table
+    name: "Comments table visible"
+    steps:
+      - goto: /comments
+      - wait: 1000
+    expect:
+      - visible: 'table, .comments-list'
+
+  - id: comments_has_actions
+    name: "Comment actions exist"
+    steps:
+      - goto: /comments
+    expect:
+      - visible: 'button:has-text("Approve"), button:has-text("Spam"), button:has-text("Delete"), [data-action]'

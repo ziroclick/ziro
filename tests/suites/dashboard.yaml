@@ -1,0 +1,72 @@
+# ZIRO Dashboard Tests
+# Dashboard and Stats tests
+
+suite: ZIRO Dashboard
+description: "Dashboard and Stats tests"
+
+config:
+  baseUrl: http://localhost:3000
+  auth: true
+  video: true
+  screenshots: true
+
+
+
+tests:
+  - id: dashboard_loads
+    name: "Dashboard loads correctly"
+    steps:
+      - goto: /
+      - wait: 'h1'
+    expect:
+      - visible: 'h1'  # Greeting text, not "Dashboard"
+      - url_contains: /  # URL contains /, not exact match
+
+  - id: dashboard_has_stats
+    name: "Dashboard shows stats cards"
+    steps:
+      - goto: /
+      - wait: 3000  # Wait for stats to load from API
+    expect:
+      - visible: 'a.glass-card[href="/posts"]'  # First stat card
+
+  - id: dashboard_has_posts_stat
+    name: "Dashboard shows posts count"
+    steps:
+      - goto: /
+      - wait: 2000
+    expect:
+      - visible: 'text=Total Posts'  # Full text, not just "Posts"
+
+  - id: dashboard_has_new_post_button
+    name: "Quick action: New Post button"
+    steps:
+      - goto: /
+      - wait: 1500
+    expect:
+      - visible: 'div:has(> h1) + a.btn-primary[href="/posts/new"]'  # Top button after header
+
+  - id: dashboard_has_recent_activity
+    name: "Dashboard shows recent activity"
+    steps:
+      - goto: /
+      - wait: 1500
+    expect:
+      - visible: 'h2:has-text("Recent Activity")'  # Specific h2 heading
+
+  - id: dashboard_stat_cards_clickable
+    name: "Stat cards are navigation links"
+    steps:
+      - goto: /
+      - wait: 1500
+      - click: 'a[href="/posts"].glass-card'  # First stat card (Posts)
+      - wait: 1000
+    expect:
+      - url_contains: /posts
+
+  - id: dashboard_loads_fast
+    name: "Dashboard loads within timeout"
+    steps:
+      - goto: /
+    expect:
+      - visible: 'main'
