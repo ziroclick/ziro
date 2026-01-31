@@ -41,7 +41,8 @@
 </script>
 
 <svelte:head>
-  <title>ADECRA + CEDIM - Protegemos a las instituciones médicas</title>
+  <title>ZIRO CMS - El CMS con Inteligencia Artificial</title>
+  <meta name="description" content="Crea, gestiona y publica contenido web 10x más rápido con IA. Cloudflare powered, seguro y escalable." />
 </svelte:head>
 
 {#if isZiro}

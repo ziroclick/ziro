@@ -9,113 +9,124 @@
         Globe,
         Cpu,
         ArrowRight,
+        Rocket,
+        TrendingUp,
+        Users,
+        Sparkles,
     } from "lucide-svelte";
 
     // Data from docs/PRICING.md
     const plans = [
         {
             name: "Starter",
-            price: "$19",
-            period: "/mo",
-            description: "Perfect for personal sites and portfolios.",
+            price: "$0",
+            period: "/mes",
+            description: "Perfecto para proyectos personales y startups.",
             features: [
-                "1 Domain",
-                "3 Users",
+                "1 Dominio",
+                "3 Usuarios",
                 "10GB Storage",
-                "3 Social Networks",
-                "1K Newsletter Subscribers",
-                "100 AI Credits",
-                "Weekly Backups",
-                "Email Support",
+                "3 Redes Sociales",
+                "1K Suscriptores Newsletter",
+                "100 Créditos AI",
+                "Backups Semanales",
+                "Soporte por Email",
             ],
             highlight: false,
-            cta: "Start Free Trial",
+            cta: "Empezar Gratis",
         },
         {
             name: "Pro",
-            price: "$49",
-            period: "/mo",
-            description: "For growing businesses and creators.",
+            price: "$29",
+            period: "/mes",
+            description: "Para equipos en crecimiento y creadores.",
             features: [
-                "1 Domain",
-                "10 Users",
+                "1 Dominio",
+                "10 Usuarios",
                 "50GB Storage",
-                "5 Social Networks",
-                "5K Newsletter Subscribers",
-                "500 AI Credits",
-                "Daily Backups",
-                "Priority Chat Support",
-                "Public API",
+                "5 Redes Sociales",
+                "5K Suscriptores Newsletter",
+                "500 Créditos AI",
+                "Backups Diarios",
+                "Soporte Prioritario",
+                "API Pública",
             ],
             highlight: true,
-            cta: "Get Started",
+            cta: "Empezar Prueba",
         },
         {
             name: "Business",
-            price: "$69",
-            period: "/mo",
-            description: "Scale your operations with advanced tools.",
+            price: "$79",
+            period: "/mes",
+            description: "Escala tu negocio con herramientas avanzadas.",
             features: [
-                "1 Domain",
-                "25 Users",
+                "3 Dominios",
+                "25 Usuarios",
                 "100GB Storage",
-                "10 Social Networks",
-                "25K Newsletter Subscribers",
-                "1000 AI Credits",
-                "6h Backups",
-                "Chat + Call Support",
-                "Public API",
+                "10 Redes Sociales",
+                "25K Suscriptores Newsletter",
+                "1000 Créditos AI",
+                "Backups cada 6h",
+                "Soporte Chat + Llamada",
+                "API Pública",
             ],
             highlight: false,
-            cta: "Contact Sales",
+            cta: "Hablar con Ventas",
         },
         {
             name: "Agency",
-            price: "$108",
-            period: "/mo",
-            description: "Ultimate power for agencies and large teams.",
+            price: "$149",
+            period: "/mes",
+            description: "Poder total para agencias y equipos grandes.",
             features: [
-                "5 Domains",
-                "Unlimited Users",
+                "10 Dominios",
+                "Usuarios Ilimitados",
                 "500GB Storage",
-                "Unlimited Social Networks",
-                "100K Newsletter Subscribers",
-                "5000 AI Credits",
-                "Hourly Backups",
-                "Dedicated Support",
+                "Redes Sociales Ilimitadas",
+                "100K Suscriptores Newsletter",
+                "5000 Créditos AI",
+                "Backups por Hora",
+                "Soporte Dedicado",
                 "White-label",
                 "API + SDK",
             ],
             highlight: false,
-            cta: "Contact Sales",
+            cta: "Hablar con Ventas",
         },
     ];
 
     const features = [
         {
+            icon: Sparkles,
+            title: "IA Integrada",
+            description:
+                "Genera contenido, optimiza SEO y traduce automáticamente. Tu asistente AI trabaja 24/7.",
+        },
+        {
             icon: Globe,
-            title: "Global Edge Network",
+            title: "Edge Global",
             description:
-                "Your content delivered instantly worldwide via Cloudflare's massive edge network.",
+                "Tu contenido carga instantáneamente en todo el mundo gracias a Cloudflare.",
         },
         {
-            icon: Zap,
-            title: "Instant Publishing",
+            icon: TrendingUp,
+            title: "Multiplicador de Tráfico",
             description:
-                "Publish content to all your channels - Web, Social, and Email - in a single click.",
-        },
-        {
-            icon: Cpu,
-            title: "AI-Powered Core",
-            description:
-                "Built-in AI for content generation, SEO optimization, and automatic translation.",
+                "Publica en Web, Redes y Email con un solo click. Llega a más audiencia, menos esfuerzo.",
         },
         {
             icon: Shield,
-            title: "Enterprise Security",
+            title: "Seguridad Enterprise",
             description:
-                "Bank-grade security with automated backups, DDoS protection, and granular permissions.",
+                "Backups automáticos, DDoS protection y permisos granulares. Duerme tranquilo.",
         },
+    ];
+
+    const stats = [
+        { value: "10x", label: "Más Rápido" },
+        { value: "5000+", label: "Creadores" },
+        { value: "99.9%", label: "Uptime" },
+        { value: "$0", label: "Para Empezar" },
     ];
 
     let visible = false;
@@ -124,7 +135,7 @@
 
         // Easter Egg Log
         console.log(
-            "%c✨ ZIRO CMS %c\n%cReady for the future.",
+            "%c✨ ZIRO CMS %c\n%cListo para el futuro.",
             "font-weight: bold; font-size: 24px; color: #06b6d4; text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);",
             "font-size: 14px; color: #a855f7;",
             "font-size: 12px; color: #64748b;",
@@ -165,7 +176,7 @@
                     >Features</a
                 >
                 <a href="#pricing" class="hover:text-white transition-colors"
-                    >Pricing</a
+                    >Precios</a
                 >
                 <a href="#docs" class="hover:text-white transition-colors"
                     >Docs</a
@@ -175,12 +186,12 @@
                 <a
                     href="/login"
                     class="text-sm font-medium text-slate-300 hover:text-white transition-colors hidden sm:block"
-                    >Log in</a
+                    >Iniciar Sesión</a
                 >
                 <a
                     href="/signup"
                     class="px-5 py-2.5 rounded-full bg-white text-slate-900 text-sm font-semibold hover:bg-cyan-50 transition-all shadow-lg hover:shadow-cyan-500/20"
-                    >Get Started</a
+                    >Empezar</a
                 >
             </div>
         </nav>
@@ -313,9 +324,9 @@
                                 <Check class="w-5 h-5" />
                             </div>
                             <div>
-                                <div class="text-xs text-slate-400">Status</div>
+                                <div class="text-xs text-slate-400">Estado</div>
                                 <div class="text-sm font-semibold text-white">
-                                    All Systems Operational
+                                    Todo Operativo
                                 </div>
                             </div>
                         </div>
@@ -330,7 +341,7 @@
                             </div>
                             <div>
                                 <div class="text-xs text-slate-400">
-                                    AI Credits
+                                    Créditos AI
                                 </div>
                                 <div class="text-sm font-semibold text-white">
                                     5,000 / 5,000
@@ -350,11 +361,10 @@
             <div class="container mx-auto px-6">
                 <div class="text-center max-w-3xl mx-auto mb-16">
                     <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                        Everything you need to ship faster
+                        Todo lo que necesitas para escalar
                     </h2>
                     <p class="text-slate-400 text-lg">
-                        Powerful features built for developers, designers, and
-                        content teams.
+                        Herramientas poderosas diseñadas para equipos de contenido modernos.
                     </p>
                 </div>
 
@@ -388,10 +398,10 @@
             <div class="container mx-auto px-6 relative z-10">
                 <div class="text-center max-w-3xl mx-auto mb-16">
                     <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                        Simple, transparent pricing
+                        Precios simples y transparentes
                     </h2>
                     <p class="text-slate-400 text-lg">
-                        Choose the plan that fits your growth. No hidden fees.
+                        Elige el plan que se adapte a tu crecimiento. Sin costos ocultos.
                     </p>
                 </div>
 
@@ -448,7 +458,7 @@
                             <a
                                 href="/signup?plan={plan.name.toLowerCase()}"
                                 class="w-full py-3 rounded-lg text-sm font-semibold transition-all {plan.highlight
-                                    ? 'bg-cyan-500 hover:bg-cyan-400 text-white shadow-lg shadow-cyan-500/25'
+                                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/25'
                                     : 'bg-slate-900 hover:bg-slate-800 text-white border border-slate-700'} text-center"
                             >
                                 {plan.cta}
@@ -459,12 +469,30 @@
             </div>
         </section>
 
+        <!-- CTA Final -->
+        <section class="py-20 bg-gradient-to-r from-cyan-600 to-blue-600">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">
+                    ¿Listo para transformar tu contenido?
+                </h2>
+                <p class="text-xl text-cyan-100 mb-8 max-w-2xl mx-auto">
+                    Únete a miles de creadores que ya están usando ZIRO CMS para crecer más rápido.
+                </p>
+                <a
+                    href="/signup"
+                    class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-cyan-600 font-semibold hover:bg-cyan-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                >
+                    Empezar Gratis Ahora <ArrowRight class="w-5 h-5" />
+                </a>
+            </div>
+        </section>
+
         <!-- Footer -->
         <footer
             class="py-12 border-t border-slate-900 bg-slate-950 text-slate-400 text-sm"
         >
             <div class="container mx-auto px-6 text-center">
-                <p>© 2026 ZIRO CMS. All rights reserved.</p>
+                <p>© 2026 ZIRO CMS. Todos los derechos reservados.</p>
             </div>
         </footer>
     </div>
