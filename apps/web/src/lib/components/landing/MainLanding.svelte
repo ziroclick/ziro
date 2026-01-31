@@ -19,9 +19,9 @@
     const plans = [
         {
             name: "Starter",
-            price: "$0",
+            price: "$39",
             period: "/mes",
-            description: "Perfecto para proyectos personales y startups.",
+            description: "Ideal para proyectos personales y emprendedores.",
             features: [
                 "1 Dominio",
                 "3 Usuarios",
@@ -36,62 +36,63 @@
             cta: "Empezar Gratis",
         },
         {
-            name: "Pro",
-            price: "$29",
+            name: "Studio Dev",
+            price: "$69",
             period: "/mes",
-            description: "Para equipos en crecimiento y creadores.",
-            features: [
-                "1 Dominio",
-                "10 Usuarios",
-                "50GB Storage",
-                "5 Redes Sociales",
-                "5K Suscriptores Newsletter",
-                "500 Créditos AI",
-                "Backups Diarios",
-                "Soporte Prioritario",
-                "API Pública",
-            ],
-            highlight: true,
-            cta: "Empezar Prueba",
-        },
-        {
-            name: "Business",
-            price: "$79",
-            period: "/mes",
-            description: "Escala tu negocio con herramientas avanzadas.",
+            description: "Para desarrolladores y estudios creativos.",
             features: [
                 "3 Dominios",
-                "25 Usuarios",
-                "100GB Storage",
+                "10 Usuarios",
+                "50GB Storage",
                 "10 Redes Sociales",
-                "25K Suscriptores Newsletter",
-                "1000 Créditos AI",
-                "Backups cada 6h",
-                "Soporte Chat + Llamada",
+                "10K Suscriptores Newsletter",
+                "500 Créditos AI",
+                "Backups Diarios",
                 "API Pública",
+                "Editor AI Avanzado",
             ],
-            highlight: false,
-            cta: "Hablar con Ventas",
+            highlight: true,
+            cta: "Elegir Plan",
         },
         {
-            name: "Agency",
-            price: "$149",
-            period: "/mes",
-            description: "Poder total para agencias y equipos grandes.",
+            name: "Enterprise",
+            price: null,
+            period: "",
+            description: "Para empresas que necesitan escalar globalmente.",
             features: [
-                "10 Dominios",
+                "Dominios Ilimitados",
                 "Usuarios Ilimitados",
-                "500GB Storage",
+                "1TB Storage",
                 "Redes Sociales Ilimitadas",
-                "100K Suscriptores Newsletter",
+                "Suscriptores Ilimitados",
                 "5000 Créditos AI",
-                "Backups por Hora",
-                "Soporte Dedicado",
-                "White-label",
-                "API + SDK",
+                "Backups en Tiempo Real",
+                "Soporte Dedicado 24/7",
+                "SLA Garantizado",
+                "Onboarding Personalizado",
+                "White-label Completo",
             ],
             highlight: false,
-            cta: "Hablar con Ventas",
+            cta: "Llamar a Ventas",
+        },
+        {
+            name: "Enterprise+",
+            price: null,
+            period: "",
+            description: "Infraestructura de nivel empresarial.",
+            features: [
+                "Todo lo de Enterprise",
+                "Servidores Dedicados",
+                "Compliance GDPR/SOC2",
+                "Auditoría de Seguridad",
+                "Account Manager Dedicado",
+                "Training para Equipos",
+                "Integraciones Personalizadas",
+                "Migración Gratuita",
+                " soporte telefónico 24/7",
+            ],
+            highlight: false,
+            cta: "Consultar Precio",
         },
     ];
 
@@ -426,16 +427,23 @@
                                 >
                                     {plan.name}
                                 </h3>
+
                                 <div
                                     class="mt-4 flex items-baseline text-white"
                                 >
-                                    <span
-                                        class="text-4xl font-bold tracking-tight"
-                                        >{plan.price}</span
-                                    >
-                                    <span class="text-slate-500 ml-1"
-                                        >{plan.period}</span
-                                    >
+                                    {#if plan.price}
+                                        <span
+                                            class="text-4xl font-bold tracking-tight"
+                                            >{plan.price}</span
+                                        >
+                                        <span class="text-slate-500 ml-1"
+                                            >{plan.period}</span
+                                        >
+                                    {:else}
+                                        <span
+                                            class="text-2xl font-bold tracking-tight"
+                                        >Consultar</span>
+                                    {/if}
                                 </div>
                                 <p class="mt-4 text-sm text-slate-400">
                                     {plan.description}
