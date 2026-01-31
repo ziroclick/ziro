@@ -1,93 +1,119 @@
-# 🔴 Estado Actual del Proyecto
+# 📊 ZIRO Project State
 
-> **Fuente de verdad** - Última revisión: 2026-01-14
+> **Última actualización:** 2026-01-31  
+> **Versión del Roadmap:** 1.0  
+> **Fase Actual:** FASE 0 COMPLETA → Iniciando SPRINT 1
 
-## 📍 Posición Actual
+---
 
-| Campo | Valor |
-|-------|-------|
-| **Fase Activa** | FASE 1: ADECRA Golden Client (Finalizada) |
-| **Sprint Actual** | 1.5 - Ziro Dogfooding 🚀 |
-| **Progreso Fase** | 100% |
-| **Meta Final** | Infraestructura multi-tenant lista |
-
-## 🗺️ Roadmap Overview
-
-| Fase | Descripción | Estado | ETA |
-|------|-------------|--------|-----|
-| FASE 1 | ADECRA Golden Client | ✅ 100% | Ready for Production |
-| FASE 2 | Core Features (Templates/Widgets/AI) | ✅ 80% | Sprints 2.1-2.2 completados |
-| FASE 3 | AKIRA Migration Factory | ⏳ 0% | 2 sem |
-
-## 📊 FASE 1 Detalle (ADECRA)
-
-### Sprint 1.1: Biblioteca Frontend ✅
-- [x] Conectar `/biblioteca` routes al API `/api/documents`
-- [x] Conectar `/biblioteca/categoria/[slug]` al API
-- [x] Conectar `/biblioteca/doc/[slug]` al API
-- [x] Deploy y verificar (✓ 2025-12-31)
-
-### Sprint 1.2: Contenido Restante ✅
-- [x] Páginas de Congresos históricos
-- [x] Páginas de Encuestas
-- [x] Páginas de Investigaciones Económicas
-- [x] Páginas de Jornadas
-- [x] Páginas restantes: Congresos, Encuestas, Jornadas, Investigaciones (✓ 2025-12-31)
-
-### Sprint 1.3: Producción Final 🔄
-- [x] Custom domain `adecra.org.ar` configurado (Frontend Logic Ready)
-- [ ] Custom domain `biblioteca.adecra.org.ar`
-- [ ] SSL certificates
-- [ ] Redirect desde WordPress old
-
-## 📊 FASE 2 Detalle
-
-### Sprint 2.1: Template System ✅
-- [x] `templates` table con JSON content storage
-- [x] `TemplatesRepository` con global/tenant scoping
-- [x] API Routes: List, Get, Clone
-- [x] Seed Data: Templates para Association, Restaurant, Clinic
-
-### Sprint 2.2: Widget Library ✅
-- [x] Widget Schemas & Types en `@ziro/types`
-- [x] 14 widgets definidos en API (incl. Form, Video, Map)
-- [x] API Endpoint `/api/widgets`
-- [x] Widget components en Web
-- [x] Page Editor Integration
-- [x] Forms Widget (Public API + Rendering)
-
-### Sprint 2.3: AI Page Editor ⏳
-- [ ] MCP Server para ZIRO Pages
-- [ ] AI Assistant en Page Editor
-
-## 🏠 Ziro Main Landing ✅
-- [x] MainLanding.svelte component
-- [x] Pricing section (from docs/PRICING.md)
-- [x] Hero + Features + CTA
-- [x] Conditional routing (www vs tenant)
-
-## 📈 Métricas Producción
-
-| Métrica | Valor |
-|---------|-------|
-| Organizations | 2 |
-| Posts/Pages | 1,620 |
-| Documents | 1,577 |
-| Sites | 3 |
-| Users | 2 |
-| Widgets | 14 |
-
-## 🚀 Próximo Paso
+## 🎯 Estado General
 
 ```
-### ADECRA 100% ✅
-- Frontend soporta `adecra.org.ar` nativamente
-- **E2E Page Parity**: Completed 2026-01-12. All pages (Home, Institucional, Caps, Asociados) match HTML 1:1.
-- Próximo: Configurar DNS en Cloudflare
-- Deploy final a producción
-
+┌─────────────────────────────────────────────────────────────────┐
+│                    ZIRO 3.0 MERGE PROGRESS                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  FASE 0: Discovery & Planning     ████████████████████ 100%    │
+│  SPRINT 1: Foundation             ██░░░░░░░░░░░░░░░░░░░░ 10%    │
+│  SPRINT 2: Business               ⏳ Pending                     │
+│  SPRINT 3: Engagement             ⏳ Pending                     │
+│  SPRINT 4: Growth                 ⏳ Pending                     │
+│  SPRINT 5: Polish & Release       ⏳ Pending                     │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-*Actualizado: 2026-01-05T03:15:00Z*
+## 📈 Métricas Actuales
+
+| Métrica | Valor | Target | Status |
+|---------|-------|--------|--------|
+| **Features Ported** | 0 | 27 | 🔴 |
+| **Features Enabled** | 0 | 27 | 🔴 |
+| **Test Coverage** | - | >90% | ⏳ |
+| **API Latency** | - | <200ms | ⏳ |
+| **Lighthouse Score** | - | >90 | ⏳ |
+
+---
+
+## 🏃 Sprint Activo: S1 Foundation
+
+**Semana 1-2**  
+**Goal:** Configurar ambiente y mergear core systems
+
+### Esta Semana: Week 1
+
+| Task | Status | Priority |
+|------|--------|----------|
+| Unificar package.json + tsconfig.json | ⏳ Pending | P0 |
+| Configurar Turborepo pipelines | ⏳ Pending | P0 |
+| Preparar wrangler.toml con environments | ⏳ Pending | P0 |
+| Configurar Feature Flags en KV | ⏳ Pending | P0 |
+| CI/CD pipeline actualizado | ⏳ Pending | P0 |
+
+### Completado en FASE 0
+
+- [x] Audit de código (3,788 archivos ZIRO vs 31 ZIRO-B)
+- [x] Schema DB comparison (23 tablas vs 5 tablas)
+- [x] API comparison (56 endpoints vs 5 endpoints)
+- [x] Feature mapping (27 features priorizadas)
+- [x] Feature flags system base
+- [x] Git branching strategy
+- [x] Roadmap + Sprint Plan
+
+---
+
+## 📋 Features por Sprint
+
+| Sprint | Features | Puntos |
+|--------|----------|--------|
+| **S1: Foundation** | Auth, Users, Sites, Content, Media | 13 |
+| **S2: Business** | Products, Catalog, MELI, Forms, Payments | 18 |
+| **S3: Engagement** | Events, Newsletter, AI Editor, i18n | 21 |
+| **S4: Growth** | Social, Templates, Microsites, MCP | 24 |
+| **S5: Polish** | Analytics, SEO, Search, Dashboard, QA | 32 |
+
+---
+
+## 🎯 Próximo Milestone
+
+| Milestone | Fecha Target | Criterio |
+|-----------|--------------|----------|
+| **M1: Setup Ready** | Fin Week 1 | Ambiente configurado |
+| **M2: Core Ready** | Fin Sprint 1 | Auth + Users + Content funcionando |
+| **M3: Business Ready** | Fin Sprint 2 | Marketplace funcionando |
+| **M4: Engagement Ready** | Fin Sprint 3 | AI + Newsletter funcionando |
+| **M5: Platform Ready** | Fin Sprint 4 | Dashboard + Analytics funcionando |
+| **M6: v3.0.0 GA** | Fin Sprint 5 | Release a producción |
+
+---
+
+## 🚀 Quick Actions
+
+```bash
+# Ver estado del sprint
+cat .project/STATE.md
+
+# Ver roadmap completo
+cat .project/ROADMAP.md
+
+# Empezar nuevo sprint
+./scripts/git/sprint-start.sh <sprint-name>
+
+# Ver progreso de features
+./scripts/audit/feature-status.sh
+
+# Generar reporte semanal
+./scripts/audit/weekly-report.sh
+```
+
+---
+
+## 📝 Notas del Día
+
+_(Actualizar diariamente durante el sprint)_
+
+**2026-01-31:** FASE 0 completa, iniciando SPRINT 1. Roadmap creado en ROADMAP.md. Feature flags system creado. Git branches configurados.
+
+---

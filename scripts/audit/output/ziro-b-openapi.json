@@ -1,0 +1,20 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ZIRO API v2 (B)",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/": { "get": { "summary": "Health check" } },
+    "/api/auth/magic-link": { "post": { "summary": "Request magic link" } },
+    "/api/auth/verify": { "post": { "summary": "Verify magic link" } },
+    "/api/content/:typeSlug": { 
+      "get": { "summary": "List content by type" },
+      "post": { "summary": "Create content" }
+    },
+    "/api/content/:typeSlug/:entrySlug": {
+      "get": { "summary": "Get content by slug" }
+    },
+    "/api/components": { "get": { "summary": "List components" } }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ZIRO API v2",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/activity": {
+      "get": { "summary": "activity endpoint" },
+      "post": { "summary": "Create activity" }
+    },
+    "/api/ai": {
+      "get": { "summary": "ai endpoint" },
+      "post": { "summary": "Create ai" }
+    },
+    "/api/analytics": {
+      "get": { "summary": "analytics endpoint" },
+      "post": { "summary": "Create analytics" }
+    },
+    "/api/approval": {
+      "get": { "summary": "approval endpoint" },
+      "post": { "summary": "Create approval" }
+    },
+    "/api/auth": {
+      "get": { "summary": "auth endpoint" },
+      "post": { "summary": "Create auth" }
+    },
+    "/api/auto-translate": {
+      "get": { "summary": "auto-translate endpoint" },
+      "post": { "summary": "Create auto-translate" }
+    },
+    "/api/bio-links": {
+      "get": { "summary": "bio-links endpoint" },
+      "post": { "summary": "Create bio-links" }
+    },
+    "/api/calendar": {
+      "get": { "summary": "calendar endpoint" },
+      "post": { "summary": "Create calendar" }
+    },
+    "/api/catalog": {
+      "get": { "summary": "catalog endpoint" },
+      "post": { "summary": "Create catalog" }
+    },
+    "/api/clone-design": {
+      "get": { "summary": "clone-design endpoint" },
+      "post": { "summary": "Create clone-design" }
+    },
+    "/api/comments": {
+      "get": { "summary": "comments endpoint" },
+      "post": { "summary": "Create comments" }
+    },
+    "/api/contact": {
+      "get": { "summary": "contact endpoint" },
+      "post": { "summary": "Create contact" }
+    },
+    "/api/content": {
+      "get": { "summary": "content endpoint" },
+      "post": { "summary": "Create content" }
+    },
+    "/api/dashboard": {
+      "get": { "summary": "dashboard endpoint" },
+      "post": { "summary": "Create dashboard" }
+    },
+    "/api/documents": {
+      "get": { "summary": "documents endpoint" },
+      "post": { "summary": "Create documents" }
+    },
+    "/api/domains": {
+      "get": { "summary": "domains endpoint" },
+      "post": { "summary": "Create domains" }
+    },
+    "/api/events-v2": {
+      "get": { "summary": "events-v2 endpoint" },
+      "post": { "summary": "Create events-v2" }
+    },
+    "/api/events": {
+      "get": { "summary": "events endpoint" },
+      "post": { "summary": "Create events" }
+    },
+    "/api/forms": {
+      "get": { "summary": "forms endpoint" },
+      "post": { "summary": "Create forms" }
+    },
+    "/api/health": {
+      "get": { "summary": "health endpoint" },
+      "post": { "summary": "Create health" }
+    },
+    "/api/import": {
+      "get": { "summary": "import endpoint" },
+      "post": { "summary": "Create import" }
+    },
+    "/api/locales": {
+      "get": { "summary": "locales endpoint" },
+      "post": { "summary": "Create locales" }
+    },
+    "/api/marketplace": {
+      "get": { "summary": "marketplace endpoint" },
+      "post": { "summary": "Create marketplace" }
+    },
+    "/api/mcp": {
+      "get": { "summary": "mcp endpoint" },
+      "post": { "summary": "Create mcp" }
+    },
+    "/api/media": {
+      "get": { "summary": "media endpoint" },
+      "post": { "summary": "Create media" }
+    },
+    "/api/members": {
+      "get": { "summary": "members endpoint" },
+      "post": { "summary": "Create members" }
+    },
+    "/api/menus": {
+      "get": { "summary": "menus endpoint" },
+      "post": { "summary": "Create menus" }
+    },
+    "/api/microsites": {
+      "get": { "summary": "microsites endpoint" },
+      "post": { "summary": "Create microsites" }
+    },
+    "/api/modules": {
+      "get": { "summary": "modules endpoint" },
+      "post": { "summary": "Create modules" }
+    },
+    "/api/newsletter": {
+      "get": { "summary": "newsletter endpoint" },
+      "post": { "summary": "Create newsletter" }
+    },
+    "/api/onboarding-new": {
+      "get": { "summary": "onboarding-new endpoint" },
+      "post": { "summary": "Create onboarding-new" }
+    },
+    "/api/onboarding-router": {
+      "get": { "summary": "onboarding-router endpoint" },
+      "post": { "summary": "Create onboarding-router" }
+    },
+    "/api/options": {
+      "get": { "summary": "options endpoint" },
+      "post": { "summary": "Create options" }
+    },
+    "/api/page-generator": {
+      "get": { "summary": "page-generator endpoint" },
+      "post": { "summary": "Create page-generator" }
+    },
+    "/api/pages": {
+      "get": { "summary": "pages endpoint" },
+      "post": { "summary": "Create pages" }
+    },
+    "/api/platform": {
+      "get": { "summary": "platform endpoint" },
+      "post": { "summary": "Create platform" }
+    },
+    "/api/posts": {
+      "get": { "summary": "posts endpoint" },
+      "post": { "summary": "Create posts" }
+    },
+    "/api/products-v2": {
+      "get": { "summary": "products-v2 endpoint" },
+      "post": { "summary": "Create products-v2" }
+    },
+    "/api/products": {
+      "get": { "summary": "products endpoint" },
+      "post": { "summary": "Create products" }
+    },
+    "/api/properties": {
+      "get": { "summary": "properties endpoint" },
+      "post": { "summary": "Create properties" }
+    },
+    "/api/publish": {
+      "get": { "summary": "publish endpoint" },
+      "post": { "summary": "Create publish" }
+    },
+    "/api/search": {
+      "get": { "summary": "search endpoint" },
+      "post": { "summary": "Create search" }
+    },
+    "/api/seed": {
+      "get": { "summary": "seed endpoint" },
+      "post": { "summary": "Create seed" }
+    },
+    "/api/seo": {
+      "get": { "summary": "seo endpoint" },
+      "post": { "summary": "Create seo" }
+    },
+    "/api/site": {
+      "get": { "summary": "site endpoint" },
+      "post": { "summary": "Create site" }
+    },
+    "/api/social-history": {
+      "get": { "summary": "social-history endpoint" },
+      "post": { "summary": "Create social-history" }
+    },
+    "/api/social-new": {
+      "get": { "summary": "social-new endpoint" },
+      "post": { "summary": "Create social-new" }
+    },
+    "/api/social-posts": {
+      "get": { "summary": "social-posts endpoint" },
+      "post": { "summary": "Create social-posts" }
+    },
+    "/api/stripe": {
+      "get": { "summary": "stripe endpoint" },
+      "post": { "summary": "Create stripe" }
+    },
+    "/api/templates": {
+      "get": { "summary": "templates endpoint" },
+      "post": { "summary": "Create templates" }
+    },
+    "/api/tenant": {
+      "get": { "summary": "tenant endpoint" },
+      "post": { "summary": "Create tenant" }
+    },
+    "/api/terms": {
+      "get": { "summary": "terms endpoint" },
+      "post": { "summary": "Create terms" }
+    },
+    "/api/translations": {
+      "get": { "summary": "translations endpoint" },
+      "post": { "summary": "Create translations" }
+    },
+    "/api/users": {
+      "get": { "summary": "users endpoint" },
+      "post": { "summary": "Create users" }
+    },
+    "/api/whatsapp": {
+      "get": { "summary": "whatsapp endpoint" },
+      "post": { "summary": "Create whatsapp" }
+    },
+    "/api/widgets": {
+      "get": { "summary": "widgets endpoint" },
+      "post": { "summary": "Create widgets" }
+    },
+  }
+}

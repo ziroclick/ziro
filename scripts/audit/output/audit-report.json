@@ -1,0 +1,29 @@
+{
+  "audit_date": "2026-01-31T03:18:15+01:00",
+  "ziro": {
+    "total_files": 3788,
+    "total_lines":  558752 total,
+    "api_routes": 57,
+    "packages": {
+      "api": { "files": 1030, "lines":  526942 total }
+      "database": { "files": 90, "lines":  10447 total }
+      "types": { "files": 23, "lines":  2854 total }
+      "automation": { "files": 4, "lines":  303 total }
+      "mobile": { "files": 2600, "lines":  13488 total }
+      "qa-framework": { "files": 22, "lines":  4185 total }
+      "subdomain-router": { "files": 1, "lines": 49 /home/dev/Desktop/ziro/packages/subdomain-router/src/index.ts }
+    }
+  },
+  "ziro_b": {
+    "total_files": 31,
+    "total_lines":  765 total,
+    "packages": {
+      "database": { "files": 23, "lines":  540 total }
+      "shared": { "files": 8, "lines":  225 total }
+    }
+  },
+  "comparison": {
+    "size_ratio": "N/Ax",
+    "files_ratio": "N/Ax"
+  }
+}
