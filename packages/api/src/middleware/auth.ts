@@ -10,7 +10,7 @@ import type { Organization } from './tenant';
 // Simple JWT implementation for Workers (no external deps)
 const encoder = new TextEncoder();
 
-async function verifyJWT(token: string, secret: string): Promise<{ success: boolean; payload?: JWTPayload; error?: string }> {
+async function _verifyJWTInternal(token: string, secret: string): Promise<{ success: boolean; payload?: JWTPayload; error?: string }> {
   try {
     const parts = token.split('.');
     if (parts.length !== 3) {
@@ -161,7 +161,7 @@ export function requireAuth() {
     }
 
     const token = authHeader.slice(7);
-    const result = await verifyJWT(token, c.env.JWT_SECRET);
+    const result = await _verifyJWTInternal(token, c.env.JWT_SECRET);
 
     if (!result.success || !result.payload) {
       throw ApiError.unauthorized(`Invalid or expired token: ${result.error}`);
@@ -202,7 +202,7 @@ export function optionalAuth() {
 
     if (authHeader?.startsWith('Bearer ')) {
       const token = authHeader.slice(7);
-      const result = await verifyJWT(token, c.env.JWT_SECRET);
+      const result = await _verifyJWTInternal(token, c.env.JWT_SECRET);
 
       if (result.success && result.payload) {
         c.set('user', result.payload);
@@ -233,5 +233,23 @@ export function requirePlatformAdmin() {
 
     return next();
   };
+}
+
+// ============================================================
+// JWT Helper Functions (exports for routes)
+// ============================================================
+
+/**
+ * Sign (create) a JWT token
+ */
+export async function signJWT(payload: Omit<JWTPayload, 'iat' | 'exp'>, secret: string, expiresIn = 604800): Promise<string> {
+  return createJWT(payload, secret, expiresIn);
+}
+
+/**
+ * Verify a JWT token and return payload
+ */
+export async function verifyJWT(token: string, secret: string): Promise<{ success: boolean; payload?: JWTPayload; error?: string }> {
+  return _verifyJWTInternal(token, secret);
 }
 

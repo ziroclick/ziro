@@ -15,6 +15,12 @@ migrations_dir = "../database/migrations"
 binding = "KV"
 id = "2b665e0b88fc43e1b3ba9c195b5a8a45"
 
+# KV Namespace for feature flags - Development
+[[kv_namespaces]]
+binding = "FEATURES_KV"
+id = "2b665e0b88fc43e1b3ba9c195b5a8a45"
+preview_id = "2b665e0b88fc43e1b3ba9c195b5a8a45"
+
 # R2 Bucket for media (enable R2 in dashboard first)
 [[r2_buckets]]
 binding = "R2"
@@ -99,6 +105,11 @@ migrations_dir = "../database/migrations"
 # KV Namespace - Production
 [[env.production.kv_namespaces]]
 binding = "KV"
+id = "b2f2eb1ed0c44677934a103268bf9904"
+
+# KV Namespace for feature flags - Production
+[[env.production.kv_namespaces]]
+binding = "FEATURES_KV"
 id = "b2f2eb1ed0c44677934a103268bf9904"
 
 # R2 Bucket - Production
