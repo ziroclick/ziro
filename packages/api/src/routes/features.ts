@@ -1,159 +1,76 @@
-import { OpenAPIHono, createRoute, z } from '@hono/zod-openapi';
-import { isFeatureEnabled, getAllFeatures, enableFeature, disableFeature } from '../lib/features';
+/**
+ * Feature Flags Routes - ZIRO 3.0
+ * 
+ * API para gestionar feature flags:
+ * - GET /api/features - Lista todos los features
+ * - GET /api/features/:name - Status de un feature
+ * - POST /api/features/:name/enable - Habilita feature
+ * - DELETE /api/features/:name/enable - Deshabilita feature
+ */
+
+import { Hono } from 'hono';
 import type { Env } from '@ziro/types';
+import { getAllFeatures, enableFeature, disableFeature, FEATURES_BASE } from '../lib/features';
 
-// Route: GET /api/features - Get all feature flags status
-const featuresRoute = createRoute({
-  method: 'get',
-  path: '/api/features',
-  tags: ['Features'],
-  summary: 'Get all feature flags status',
-  responses: {
-    200: {
-      description: 'All features status',
-      content: {
-        'application/json': {
-          schema: z.record(z.object({
-            enabled: z.boolean(),
-            version: z.string(),
-            source: z.enum(['kv', 'env', 'code']),
-          })),
-        },
-      },
-    },
-  },
+const features = new Hono<{ Bindings: Env }>();
+
+/**
+ * GET /api/features
+ * Get all feature flags status
+ */
+features.get('/', async (c) => {
+  const result = await getAllFeatures(c);
+  return c.json(result);
 });
 
-// Route: GET /api/features/{name} - Get single feature status
-const featureRoute = createRoute({
-  method: 'get',
-  path: '/api/features/{name}',
-  tags: ['Features'],
-  summary: 'Get single feature flag status',
-  request: {
-    params: z.object({
-      name: z.string(),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Feature status',
-      content: {
-        'application/json': {
-          schema: z.object({
-            enabled: z.boolean(),
-            version: z.string(),
-            source: z.enum(['kv', 'env', 'code']),
-          }),
-        },
-      },
-    },
-    404: {
-      description: 'Feature not found',
-    },
-  },
-});
-
-// Route: POST /api/features/{name}/enable - Enable a feature (admin)
-const enableFeatureRoute = createRoute({
-  method: 'post',
-  path: '/api/features/{name}/enable',
-  tags: ['Features'],
-  summary: 'Enable a feature flag (admin only)',
-  request: {
-    params: z.object({
-      name: z.string(),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Feature enabled',
-      content: {
-        'application/json': {
-          schema: z.object({
-            success: z.boolean(),
-            feature: z.string(),
-          }),
-        },
-      },
-    },
-    400: {
-      description: 'Failed to enable',
-    },
-  },
-});
-
-// Route: DELETE /api/features/{name}/enable - Disable a feature (admin)
-const disableFeatureRoute = createRoute({
-  method: 'delete',
-  path: '/api/features/{name}/enable',
-  tags: ['Features'],
-  summary: 'Disable a feature flag (admin only)',
-  request: {
-    params: z.object({
-      name: z.string(),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Feature disabled',
-      content: {
-        'application/json': {
-          schema: z.object({
-            success: z.boolean(),
-            feature: z.string(),
-          }),
-        },
-      },
-    },
-    400: {
-      description: 'Failed to disable',
-    },
-  },
-});
-
-export const featuresApp = new OpenAPIHono<{ Bindings: Env }>();
-
-// GET /api/features - All features status
-featuresApp.openapi(featuresRoute, async (c) => {
-  const features = await getAllFeatures(c);
-  return c.json(features);
-});
-
-// GET /api/features/:name - Single feature status
-featuresApp.openapi(featureRoute, async (c) => {
+/**
+ * GET /api/features/:name
+ * Get single feature status
+ */
+features.get('/:name', async (c) => {
   const { name } = c.req.param();
-  const { enabled, source } = await isFeatureEnabled(name, c);
+  const feature = FEATURES_BASE[name];
   
-  if (source === 'code' && !['auth', 'users', 'sites', 'content', 'media'].includes(name)) {
+  if (!feature) {
     return c.json({ error: 'Feature not found' }, 404);
   }
   
-  return c.json({ enabled, source, version: '3.0.0' });
+  return c.json({
+    enabled: feature.enabled,
+    version: feature.version,
+  });
 });
 
-// POST /api/features/:name/enable - Enable feature
-featuresApp.openapi(enableFeatureRoute, async (c) => {
+/**
+ * POST /api/features/:name/enable
+ * Enable a feature (admin only, requires KV binding)
+ */
+features.post('/:name/enable', async (c) => {
   const { name } = c.req.param();
   const kv = c.env.FEATURES_KV;
   
   if (!kv) {
-    return c.json({ success: false, error: 'KV not configured' }, 400);
+    return c.json({ error: 'KV not configured' }, 400);
   }
   
   const success = await enableFeature(name, kv);
   return c.json({ success, feature: name });
 });
 
-// DELETE /api/features/:name/enable - Disable feature
-featuresApp.openapi(disableFeatureRoute, async (c) => {
+/**
+ * DELETE /api/features/:name/enable
+ * Disable a feature (admin only, requires KV binding)
+ */
+features.delete('/:name/enable', async (c) => {
   const { name } = c.req.param();
   const kv = c.env.FEATURES_KV;
   
   if (!kv) {
-    return c.json({ success: false, error: 'KV not configured' }, 400);
+    return c.json({ error: 'KV not configured' }, 400);
   }
   
   const success = await disableFeature(name, kv);
   return c.json({ success, feature: name });
 });
+
+export default features;
