@@ -1,22 +1,31 @@
 /**
- * Users Routes
- * CRUD operations for user management
+ * Users Routes - ZIRO 3.0 (Simplified)
+ * 
+ * User management endpoints:
+ * - GET /api/users - List users (admin)
+ * - GET /api/users/:id - Get user by ID
+ * - PATCH /api/users/:id - Update user (self or admin)
+ * - DELETE /api/users/:id - Delete user (admin)
  */
 
 import { Hono } from 'hono';
 import type { Env } from '@ziro/types';
-import { requireAuth, requireRole, hashPassword } from '../middleware/auth';
-import { nanoid } from 'nanoid';
+import { requireAuth, requireRole } from '../middleware/auth';
+import { UsersRepository } from '@ziro/database';
+import { ApiError } from '../middleware/error';
 
 const users = new Hono<{ Bindings: Env }>();
 
-// Apply auth middleware to all routes
+// All routes require authentication
 users.use('*', requireAuth());
 
-// GET /users - List all users (admin/editor only)
-users.get('/', requireRole(['admin', 'editor']), async (c) => {
+/**
+ * GET /api/users
+ * List all users (admin only)
+ */
+users.get('/', requireRole(['admin', 'platform_admin']), async (c) => {
   const db = c.env.DB;
-  const { page = '1', limit = '20', role, search } = c.req.query();
+  const { page = '1', limit = '20', role } = c.req.query();
 
   const pageNum = parseInt(page);
   const limitNum = parseInt(limit);
@@ -30,12 +39,7 @@ users.get('/', requireRole(['admin', 'editor']), async (c) => {
     params.push(role);
   }
 
-  if (search) {
-    whereClause += ' AND (name LIKE ? OR email LIKE ?)';
-    params.push(`%${search}%`, `%${search}%`);
-  }
-
-  // Get total count
+  // Count total
   const countResult = await db.prepare(
     `SELECT COUNT(*) as count FROM users WHERE ${whereClause}`
   ).bind(...params).first<{ count: number }>();
@@ -61,237 +65,104 @@ users.get('/', requireRole(['admin', 'editor']), async (c) => {
 });
 
 /**
- * GET /api/users/me
- * Get current user profile
+ * GET /api/users/:id
+ * Get user by ID
  */
-users.get('/me', async (c) => {
-  const user = c.get('user');
-  const db = c.env.DB;
+users.get('/:id', async (c) => {
+  const { id } = c.req.param();
+  const currentUser = c.get('user');
+  
+  const usersRepo = new UsersRepository(c.env.DB);
+  const user = await usersRepo.findById(id);
 
-  const profile = await db.prepare(`
-    SELECT id, email, name, role, avatar, created_at, updated_at
-    FROM users 
-    WHERE id = ?
-  `).bind(user.sub).first();
-
-  if (!profile) {
-    return c.json({ error: 'User not found' }, 404);
+  if (!user) {
+    throw ApiError.notFound('User not found');
   }
 
-  return c.json(profile);
+  // Non-admins can only view themselves
+  if (currentUser.role !== 'admin' && currentUser.role !== 'platform_admin' && currentUser.sub !== id) {
+    throw ApiError.forbidden('Cannot view other users');
+  }
+
+  return c.json({
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    role: user.role,
+    avatar: user.avatar,
+    createdAt: user.createdAt,
+  });
 });
 
 /**
- * PUT /api/users/me
- * Update current user profile
+ * PATCH /api/users/:id
+ * Update user (self or admin)
  */
-users.put('/me', async (c) => {
-  const user = c.get('user');
-  const db = c.env.DB;
-  const data = await c.req.json<{ name?: string; email?: string; avatar?: string }>();
-  const id = user.sub;
-  const now = new Date().toISOString();
+users.patch('/:id', async (c) => {
+  const { id } = c.req.param();
+  const currentUser = c.get('user');
+  const body = await c.req.json<{ name?: string; role?: string; avatar?: string }>();
 
-  // Validate email uniqueness if changing
-  if (data.email) {
-    const existing = await db.prepare(
-      'SELECT id FROM users WHERE email = ? AND id != ?'
-    ).bind(data.email, id).first();
-
-    if (existing) {
-      return c.json({ error: 'Email already exists' }, 409);
-    }
+  // Non-admins can only update themselves
+  if (currentUser.role !== 'admin' && currentUser.role !== 'platform_admin' && currentUser.sub !== id) {
+    throw ApiError.forbidden('Cannot update other users');
   }
 
-  // Build update query
-  const updates: string[] = [];
-  const params: (string | null)[] = [];
-
-  if (data.name !== undefined) {
-    updates.push('name = ?');
-    params.push(data.name);
-  }
-  if (data.email !== undefined) {
-    updates.push('email = ?');
-    params.push(data.email);
-  }
-  if (data.avatar !== undefined) {
-    updates.push('avatar = ?');
-    params.push(data.avatar);
-  }
-
-  if (updates.length > 0) {
-    updates.push('updated_at = ?');
-    params.push(now);
-    params.push(id);
-
-    await db.prepare(`
-        UPDATE users SET ${updates.join(', ')} WHERE id = ?
-      `).bind(...params).run();
-  }
-
-  // Get updated user
-  const updated = await db.prepare(`
-    SELECT id, email, name, role, avatar, created_at, updated_at
-    FROM users WHERE id = ?
-  `).bind(id).first();
-
-  return c.json(updated);
-});
-
-// GET /users/:id - Get single user
-users.get('/:id', requireRole(['admin', 'editor']), async (c) => {
-  const db = c.env.DB;
-  const id = c.req.param('id');
-
-  const user = await db.prepare(`
-    SELECT id, email, name, role, avatar, created_at, updated_at
-    FROM users 
-    WHERE id = ?
-  `).bind(id).first();
+  const usersRepo = new UsersRepository(c.env.DB);
+  const user = await usersRepo.findById(id);
 
   if (!user) {
-    return c.json({ error: 'User not found' }, 404);
+    throw ApiError.notFound('User not found');
   }
 
-  return c.json(user);
-});
-
-// POST /users - Create new user (admin only)
-users.post('/', requireRole(['admin']), async (c) => {
-  const db = c.env.DB;
-  const data = await c.req.json();
-  const id = nanoid();
-  const now = new Date().toISOString();
-
-  // Validate required fields
-  if (!data.email || !data.password || !data.name) {
-    return c.json({ error: 'Email, password and name are required' }, 400);
+  // Only admins can change roles
+  if (body.role && !['admin', 'platform_admin'].includes(currentUser.role)) {
+    throw ApiError.forbidden('Only admins can change roles');
   }
 
-  // Check if email exists
-  const existing = await db.prepare(
-    'SELECT id FROM users WHERE email = ?'
-  ).bind(data.email).first();
+  // Update user
+  await usersRepo.update(id, {
+    name: body.name ?? user.name,
+    role: (body.role as 'admin' | 'editor' | 'author' | 'viewer' | 'platform_admin' | 'tenant_admin') ?? user.role,
+    avatar: body.avatar ?? user.avatar,
+  });
 
-  if (existing) {
-    return c.json({ error: 'Email already exists' }, 409);
-  }
-
-  // Hash password (simple for now, should use bcrypt in production)
-  const hashedPassword = await hashPassword(data.password);
-
-  await db.prepare(`
-    INSERT INTO users (id, email, password_hash, name, role, avatar, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-  `).bind(
-    id,
-    data.email,
-    hashedPassword,
-    data.name,
-    data.role || 'viewer',
-    data.avatar || null,
-    now,
-    now
-  ).run();
+  const updatedUser = await usersRepo.findById(id);
 
   return c.json({
-    id,
-    email: data.email,
-    name: data.name,
-    role: data.role || 'viewer',
-    avatar: data.avatar || null,
-    created_at: now,
-    updated_at: now,
-  }, 201);
+    success: true,
+    user: {
+      id: updatedUser?.id,
+      email: updatedUser?.email,
+      name: updatedUser?.name,
+      role: updatedUser?.role,
+      avatar: updatedUser?.avatar,
+    },
+  });
 });
 
-// PUT /users/:id - Update user (admin or self)
-users.put('/:id', async (c) => {
-  const db = c.env.DB;
-  const id = c.req.param('id');
-  const user = c.get('user');
-  const data = await c.req.json();
-  const now = new Date().toISOString();
+/**
+ * DELETE /api/users/:id
+ * Delete user (admin only)
+ */
+users.delete('/:id', requireRole(['admin', 'platform_admin']), async (c) => {
+  const { id } = c.req.param();
 
-  // Only admin can update other users, users can update themselves
-  if (user.role !== 'admin' && user.sub !== id) {
-    return c.json({ error: 'Forbidden' }, 403);
+  const usersRepo = new UsersRepository(c.env.DB);
+  const user = await usersRepo.findById(id);
+
+  if (!user) {
+    throw ApiError.notFound('User not found');
   }
 
-  // Only admin can change roles
-  if (data.role && user.role !== 'admin') {
-    delete data.role;
-  }
+  await usersRepo.delete(id);
 
-  const existing = await db.prepare(
-    'SELECT id FROM users WHERE id = ?'
-  ).bind(id).first();
+  console.log(`[USERS] User ${id} deleted by admin`);
 
-  if (!existing) {
-    return c.json({ error: 'User not found' }, 404);
-  }
-
-  // Build update query
-  const updates: string[] = [];
-  const params: (string | null)[] = [];
-
-  if (data.name !== undefined) {
-    updates.push('name = ?');
-    params.push(data.name);
-  }
-  if (data.role !== undefined) {
-    updates.push('role = ?');
-    params.push(data.role);
-  }
-  if (data.avatar !== undefined) {
-    updates.push('avatar = ?');
-    params.push(data.avatar);
-  }
-  if (data.password) {
-    updates.push('password = ?');
-    params.push(await hashPassword(data.password));
-  }
-
-  updates.push('updated_at = ?');
-  params.push(now);
-  params.push(id);
-
-  await db.prepare(`
-    UPDATE users SET ${updates.join(', ')} WHERE id = ?
-  `).bind(...params).run();
-
-  // Get updated user
-  const updated = await db.prepare(`
-    SELECT id, email, name, role, avatar, created_at, updated_at
-    FROM users WHERE id = ?
-  `).bind(id).first();
-
-  return c.json(updated);
-});
-
-// DELETE /users/:id - Delete user (admin only)
-users.delete('/:id', requireRole(['admin']), async (c) => {
-  const db = c.env.DB;
-  const id = c.req.param('id');
-  const user = c.get('user');
-
-  // Prevent self-deletion
-  if (user.sub === id) {
-    return c.json({ error: 'Cannot delete yourself' }, 400);
-  }
-
-  const existing = await db.prepare(
-    'SELECT id FROM users WHERE id = ?'
-  ).bind(id).first();
-
-  if (!existing) {
-    return c.json({ error: 'User not found' }, 404);
-  }
-
-  await db.prepare('DELETE FROM users WHERE id = ?').bind(id).run();
-
-  return c.json({ success: true });
+  return c.json({
+    success: true,
+    message: 'User deleted',
+  });
 });
 
 export default users;
