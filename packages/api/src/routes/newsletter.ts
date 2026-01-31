@@ -47,15 +47,15 @@ newsletter.post('/subscribe', async (c) => {
     const id = generateId('sub');
 
     // Check if already subscribed
-    // Get tenant context
-    const tenantId = c.get('tenantId');
-    if (!tenantId) {
-      throw new Error('Tenant context required');
+    // Use organization_id from body directly (tenantId may be null in public routes)
+    const orgId = organization_id || c.get('tenantId');
+    if (!orgId) {
+      return c.json({ success: false, error: 'Organization ID required' }, 400);
     }
 
     const existing = await c.env.DB.prepare(`
       SELECT id, status FROM newsletter_subscribers WHERE organization_id = ? AND email = ?
-    `).bind(tenantId, email.toLowerCase()).first<{ id: string; status: string }>();
+    `).bind(orgId, email.toLowerCase()).first<{ id: string; status: string }>();
 
     if (existing) {
       if (existing.status === 'confirmed') {
