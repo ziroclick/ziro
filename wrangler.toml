@@ -1,0 +1,28 @@
+name = "ziro"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+VERSION = "3.0.0"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "ziro-main"
+database_id = "${DATABASE_ID}"
+
+# KV for sessions/cache
+[[kv_namespaces]]
+binding = "KV"
+id = "${KV_NAMESPACE_ID}"
+
+# R2 for media storage
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "ziro-media"
+
+# Routes
+[[routes]]
+pattern = "api.ziro.click/*"
+zone_name = "ziro.click"
